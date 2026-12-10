@@ -1,0 +1,18 @@
+---
+interface Props { class?: string }
+const { class: cls = 'wm' } = Astro.props;
+---
+<svg class={cls} viewBox="-4 -6 238 68" role="img" aria-label="Ledgine" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 4 0 L 4 40 L 24 40"></path>
+    <path d="M 43 28 L 67 28 A 12 12 0 1 0 64 36.4"></path>
+    <circle cx="91" cy="28" r="12"></circle>
+    <path d="M 103 0 L 103 40"></path>
+    <circle cx="127" cy="28" r="12"></circle>
+    <path d="M 139 16 L 139 44 Q 139 54 127 54 Q 119 54 116 49"></path>
+    <path d="M 155 16 L 155 40"></path>
+    <path d="M 171 40 L 171 16 M 171 26 Q 171 16 182 16 Q 194 16 194 28 L 194 40"></path>
+    <path d="M 206 28 L 230 28 A 12 12 0 1 0 227 36.4"></path>
+  </g>
+  <circle cx="155" cy="3" r="3.4" class="dot"></circle>
+</svg>

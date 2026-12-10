@@ -1,0 +1,9 @@
+{
+  "name": "ledgine-website",
+  "type": "module",
+  "version": "2026.12.09.1200",
+  "license": "AGPL-3.0-only",
+  "description": "Marketing website for Ledgine, ledgine.app",
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "astro": "^5.7.0" }
+}
