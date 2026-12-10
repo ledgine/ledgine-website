@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { iconFor } from '../../data/icons.js';
 import { capabilities, counts, statusLabel, asOf } from '../../data/capabilities.js';
 
 export function getStaticPaths() {
@@ -12,8 +15,8 @@ const n = counts(c);
 <Base title={c.name} description={`${c.name} in Ledgine: ${c.line}`}>
   <div class="page-head">
     <div class="wrap">
-      <p class="crumbs"><a href="/">Ledgine</a> / <a href="/capabilities">capabilities</a> / {c.slug}</p>
-      <span class="glyph" aria-hidden="true">{c.glyph}</span>
+      <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Capabilities', href: '/capabilities' }, { label: c.name }]} />
+      <span class="tile tile-lg ph-icon"><Icon name={iconFor(c.slug)} size={30} /></span>
       <h1>{c.name}</h1>
       <p class="lede">{c.summary}</p>
       <div class="tally" aria-label="Status summary">
@@ -74,9 +77,9 @@ const n = counts(c);
       <h2 style="margin-bottom:28px">Other capabilities</h2>
       <div class="grid g3">
         {capabilities.filter((x) => x.slug !== c.slug).map((x) => (
-          <a class="card" href={`/capabilities/${x.slug}`}>
-            <h3>{x.name}</h3>
-            <p>{x.line}</p>
+          <a class="card card-sm" href={`/capabilities/${x.slug}`}>
+            <span class="tile"><Icon name={iconFor(x.slug)} size={20} /></span>
+            <div><h3>{x.name}</h3><p>{x.line}</p></div>
           </a>
         ))}
       </div>

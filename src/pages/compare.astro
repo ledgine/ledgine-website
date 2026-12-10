@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 import { asOf } from '../data/capabilities.js';
 
 const overview = [
@@ -36,7 +37,7 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
 <Base title="Compare" description="How Ledgine compares with Snipe-IT, NetBox and ERPNext, area by area, with an honest account of what each does well and what Ledgine does not yet do.">
   <div class="page-head">
     <div class="wrap">
-      <span class="eyebrow">Compare</span>
+      <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Compare' }]} />
       <h1>Good tools, different centres of gravity.</h1>
       <p class="lede">
         A factual orientation, not a ranking. Descriptions of other tools come from their public documentation; check it for current detail. Ledgine is in early development, so this compares scope and design, not maturity. The Ledgine column is status as of {asOf}.

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 
 const publicRepos = [
   ['selfhosted-docker-ledgine', 'Docker Compose and a one-command local stack.'],
@@ -21,7 +22,7 @@ const onRequest = [
 <Base title="Developers" description="The Ledgine programming interface, the ledgine command-line tool, the assistant connector and a self-hosted Docker quickstart.">
   <div class="page-head">
     <div class="wrap">
-      <span class="eyebrow">Developers</span>
+      <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Developers' }]} />
       <h1>One programming interface. Every client is built on it.</h1>
       <p class="lede">The web app, the command-line tool and the assistant connector are thin clients of a single versioned programming interface described by an OpenAPI contract. No client has private server logic, and none has more access than its credential allows.</p>
       <div class="row" style="margin-top:28px">

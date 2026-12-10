@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
 ---
 
 <Base title="Open source" description="Ledgine is open source under the GNU Affero General Public License, version 3, with a commercial licence for organisations that need one.">
   <div class="page-head">
     <div class="wrap">
-      <span class="eyebrow">Open source</span>
+      <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Open source' }]} />
       <h1>Open by default. Yours to run.</h1>
       <p class="lede">Ledgine is developed in the open. You can read it, run it, and send changes back.</p>
     </div>

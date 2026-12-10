@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+interface Props { trail: { label: string; href?: string }[] }
+const { trail } = Astro.props;
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {trail.map((t, i) => (
+      <li>
+        {t.href ? <a href={t.href}>{t.label}</a> : <span aria-current="page">{t.label}</span>}
+        {i < trail.length - 1 && <Icon name="chevron" size={14} class="sep" />}
+      </li>
+    ))}
+  </ol>
+</nav>

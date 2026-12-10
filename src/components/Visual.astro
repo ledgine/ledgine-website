@@ -1,0 +1,141 @@
+---
+// Product mock screens drawn in HTML and CSS from synthetic data: generic companies, people and things.
+// They are decorative, so each is one labelled image and nothing inside is read out.
+import Icon from './Icon.astro';
+interface Props { kind: string; class?: string }
+const { kind, class: cls } = Astro.props;
+
+const stock = [
+  { item: 'Docking station', where: 'Store A, shelf 2', have: 2, par: 6, state: 'low' },
+  { item: 'Toner cartridge', where: 'Cage B', have: 7, par: 8, state: 'low' },
+  { item: 'HDMI cable, 2 m', where: 'Store A, bin 4', have: 48, par: 20, state: 'ok' },
+  { item: 'Laptop sleeve', where: 'Store A, shelf 1', have: 31, par: 10, state: 'ok' },
+  { item: 'Label rolls', where: 'Van 1', have: 12, par: 12, state: 'level' },
+];
+const stateLabel = { low: 'Reorder', ok: 'In stock', level: 'At level' };
+const labels = {
+  stock: 'Example inventory table with synthetic stock levels',
+  record: 'Example asset record with synthetic details and history',
+  approval: 'Example requisition approval flow with synthetic data',
+  graph: 'Example relationship diagram with synthetic items',
+  tickets: 'Example request queue with synthetic requests',
+  budget: 'Example budget and commitments view with synthetic figures',
+};
+---
+<figure class:list={['shot', `shot-${kind}`, cls]} role="img" aria-label={labels[kind]}>
+  <div class="shot-bar" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="shot-title">
+      {kind === 'stock' && 'Inventory / Store A'}
+      {kind === 'record' && 'Assets / Laptop 0412'}
+      {kind === 'approval' && 'Procurement / Requisition 1187'}
+      {kind === 'graph' && 'Configuration / Switch 07'}
+      {kind === 'tickets' && 'Tickets / Open requests'}
+      {kind === 'budget' && 'Planning / Commitments'}
+    </span>
+    <span class="shot-tag">Sample data</span>
+  </div>
+  <div class="shot-body" aria-hidden="true">
+    {kind === 'stock' && (
+      <>
+        <div class="chips"><span class="chip on">All items</span><span class="chip">Below reorder <b>2</b></span><span class="chip">On order <b>1</b></span></div>
+        <table class="mini">
+          <thead><tr><th>Item</th><th>Location</th><th class="num">On hand</th><th>Level</th><th></th></tr></thead>
+          <tbody>
+            {stock.map((r) => (
+              <tr>
+                <td class="strong">{r.item}</td>
+                <td>{r.where}</td>
+                <td class="num">{r.have}</td>
+                <td><span class="meter"><span class={`fill ${r.state}`} style={`width:${Math.min(100, Math.round((r.have / (r.par * 2)) * 100))}%`}></span></span></td>
+                <td><span class={`tag ${r.state}`}>{stateLabel[r.state]}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )}
+
+    {kind === 'record' && (
+      <div class="rec">
+        <div class="rec-head">
+          <span class="rec-icon"><Icon name="assets" size={22} /></span>
+          <div><div class="rec-name">Laptop 0412</div><div class="rec-sub">Portable computer, 14 inch</div></div>
+          <span class="tag ok">In use</span>
+        </div>
+        <dl class="facts">
+          <div><dt>Assigned to</dt><dd>Priya Nair</dd></div>
+          <div><dt>Location</dt><dd>Floor 2, desk 14</dd></div>
+          <div><dt>Purchased</dt><dd>14 Mar 2025, 1,420</dd></div>
+          <div><dt>Warranty until</dt><dd>13 Mar 2028</dd></div>
+        </dl>
+        <ol class="tl">
+          <li><b>Checked out</b> to Priya Nair<span>Sam Rivera, today 09:14</span></li>
+          <li><b>Audited</b> at Floor 2<span>Jo Tanaka, 3 Nov</span></li>
+          <li><b>Received</b> against order 1042<span>Store A, 20 Mar 2025</span></li>
+        </ol>
+      </div>
+    )}
+
+    {kind === 'approval' && (
+      <div class="flow">
+        <div class="flow-sum"><b>12 docking stations</b><span>Brightfield Supply, 1,860</span></div>
+        <ol class="steps2">
+          <li class="done"><span class="node"><Icon name="check" size={14} /></span><div><b>Requested</b><span>Sam Rivera, 10:02</span></div></li>
+          <li class="done"><span class="node"><Icon name="check" size={14} /></span><div><b>Budget checked</b><span>Within budget, 4,200 left</span></div></li>
+          <li class="now"><span class="node"></span><div><b>Manager approval</b><span>Waiting on Jo Tanaka</span></div><span class="tag warn">Pending</span></li>
+          <li><span class="node"></span><div><b>Order placed</b><span>Then receipt and invoice match</span></div></li>
+          <li><span class="node"></span><div><b>Stock and assets created</b><span>From the receipt, automatically</span></div></li>
+        </ol>
+      </div>
+    )}
+
+    {kind === 'graph' && (
+      <svg class="graph" viewBox="0 0 540 330" focusable="false">
+        <g class="edges" fill="none" stroke-linecap="round">
+          <path d="M270 165 C 200 120, 160 90, 110 70" />
+          <path d="M270 165 C 340 110, 390 90, 440 70" />
+          <path d="M270 165 C 190 190, 150 230, 100 262" />
+          <path d="M270 165 C 340 200, 390 240, 440 262" />
+          <path d="M270 165 L 270 52" />
+          <path d="M270 165 L 270 282" />
+        </g>
+        <g class="gnode">
+          <rect x="45" y="48" width="130" height="44" rx="12" /><text x="110" y="75" text-anchor="middle">Rack 5, unit 22</text>
+          <rect x="375" y="48" width="130" height="44" rx="12" /><text x="440" y="75" text-anchor="middle">Payroll service</text>
+          <rect x="35" y="240" width="130" height="44" rx="12" /><text x="100" y="267" text-anchor="middle">Order 1042</text>
+          <rect x="375" y="240" width="130" height="44" rx="12" /><text x="440" y="267" text-anchor="middle">Support contract</text>
+          <rect x="205" y="12" width="130" height="40" rx="12" /><text x="270" y="37" text-anchor="middle">Ticket 2291</text>
+          <rect x="205" y="278" width="130" height="40" rx="12" /><text x="270" y="303" text-anchor="middle">Priya Nair</text>
+        </g>
+        <g class="gcore">
+          <rect x="200" y="139" width="140" height="52" rx="14" /><text x="270" y="170" text-anchor="middle">Switch 07</text>
+        </g>
+        <g class="glabel" text-anchor="middle">
+          <text x="165" y="104">mounted in</text><text x="385" y="104">carries</text>
+          <text x="156" y="232">bought on</text><text x="392" y="232">covered by</text>
+          <text x="296" y="98" text-anchor="start">change for</text><text x="296" y="238" text-anchor="start">owned by</text>
+        </g>
+      </svg>
+    )}
+
+    {kind === 'tickets' && (
+      <ul class="queue">
+        <li><span class="prio hi"></span><div><b>Laptop will not charge</b><span>Laptop 0412, Priya Nair</span></div><span class="tag warn">Due 2 h</span></li>
+        <li><span class="prio hi"></span><div><b>Replace failed switch fan</b><span>Switch 07, change record</span></div><span class="tag warn">Due 5 h</span></li>
+        <li><span class="prio mid"></span><div><b>New starter equipment</b><span>Draws 1 sleeve, 1 dock from Store A</span></div><span class="tag ok">On track</span></li>
+        <li><span class="prio lo"></span><div><b>Reassign meeting room display</b><span>Display 18, Floor 3</span></div><span class="tag">Queued</span></li>
+      </ul>
+    )}
+
+    {kind === 'budget' && (
+      <div class="bud">
+        <div class="bud-top"><div><span class="k">Committed this quarter</span><b>48,300</b></div><div><span class="k">Left to spend</span><b>21,700</b></div></div>
+        {[['Hardware', 62], ['Software licences', 41], ['Support contracts', 78], ['Cabling and parts', 24]].map(([n, v]) => (
+          <div class="bar-row"><span>{n}</span><span class="meter"><span class="fill ok" style={`width:${v}%`}></span></span><b>{v}%</b></div>
+        ))}
+        <div class="bud-note"><Icon name="history" size={16} /> Support contract renews in 38 days</div>
+      </div>
+    )}
+  </div>
+</figure>
