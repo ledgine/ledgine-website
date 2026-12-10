@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { capabilities, counts, statusLabel, asOf } from '../../data/capabilities.js';
+
+export function getStaticPaths() {
+  return capabilities.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const n = counts(c);
+---
+
+<Base title={c.name} description={`${c.name} in Ledgine: ${c.line}`}>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Ledgine</a> / <a href="/capabilities">capabilities</a> / {c.slug}</p>
+      <span class="glyph" aria-hidden="true">{c.glyph}</span>
+      <h1>{c.name}</h1>
+      <p class="lede">{c.summary}</p>
+      <div class="tally" aria-label="Status summary">
+        <span class="pill pill-available">{n.available} available</span>
+        <span class="pill pill-partial">{n.partial} partial</span>
+        <span class="pill pill-roadmap">{n.roadmap} roadmap</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="s">
+    <div class="wrap">
+      <p class="small muted" style="max-width:46em">
+        <strong>Available</strong> means served by the API and tested. <strong>Partial</strong> means a foundation exists but the workflow is incomplete. <strong>Roadmap</strong> means not built yet. Status as of {asOf}.
+      </p>
+      {c.groups.map((g) => (
+        <div class="cap-group">
+          <h2>{g.heading}</h2>
+          <div class="tablewrap captable">
+            <table>
+              <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">What Ledgine does today</th></tr></thead>
+              <tbody>
+                {g.rows.map((r) => (
+                  <tr>
+                    <td>{r[0]}</td>
+                    <td><span class={`pill pill-${r[1]}`}>{statusLabel[r[1]]}</span></td>
+                    <td>{r[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="s alt">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <h2>How it fits</h2>
+        <p style="margin-top:16px">{c.fit}</p>
+        {c.compare && c.compare !== 'a typical service desk' && (
+          <p>See how this area compares with {c.compare} on the <a href="/compare">comparison page</a>.</p>
+        )}
+        {c.moduleSlug && <p><a href={`/modules/${c.moduleSlug}`}>Module overview</a></p>}
+      </div>
+      <div class="card">
+        <h3>Want to see it run?</h3>
+        <p style="margin:8px 0 16px">A hosted, read-only demo is being prepared.</p>
+        <span class="soon">Live demo coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <h2 style="margin-bottom:28px">Other capabilities</h2>
+      <div class="grid g3">
+        {capabilities.filter((x) => x.slug !== c.slug).map((x) => (
+          <a class="card" href={`/capabilities/${x.slug}`}>
+            <h3>{x.name}</h3>
+            <p>{x.line}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

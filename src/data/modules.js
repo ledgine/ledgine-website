@@ -29,7 +29,7 @@ export const modules = [
       'Budgets and commitments visible at the point of request',
     ],
     connects: 'Receipts create inventory and assets with their purchase, warranty and cost already attached.',
-    status: 'Specified and partly built.',
+    status: 'Built: suppliers, requisitions, orders, receipts, invoices and a three-way match report. Budget control, RFQ and supplier scorecards are on the roadmap.',
   },
   {
     slug: 'assets',
@@ -42,11 +42,11 @@ export const modules = [
       'Lifecycle states from ordered to retired, with who moved it and why',
       'Checkout and checkin, loans, audits and maintenance schedules',
       'Warranties, leases, support terms and renewal reminders',
-      'Licence seats and software entitlements tied to the devices that use them',
+      'Licence seats and software entitlements assigned to people and devices',
       'Import and reconcile from an existing asset system without losing history',
     ],
     connects: 'An asset is a configuration item as well: the same record carries its dependencies, owner and cost.',
-    status: 'Implemented: devices, assignment, lifecycle and relationships. Licences, warranties, leases and audits are being built out.',
+    status: 'Implemented: devices, assignment, lifecycle, licences and seats, audits with due queues, and relationships. Depreciation and kits are on the roadmap.',
   },
   {
     slug: 'cmdb',
@@ -63,7 +63,7 @@ export const modules = [
       'Sensitive topology protected across maps, search, exports and the API',
     ],
     connects: 'Change control reads the dependency graph; tickets point at the configuration items they concern.',
-    status: 'Implemented: relationships and event history. Wider network and dependency depth is in progress.',
+    status: 'Implemented: locations, racks, cables, relationships and event history, plus VRFs and IP prefixes. IP addresses, VLANs, power and circuits are on the roadmap.',
   },
   {
     slug: 'tickets',
@@ -79,7 +79,7 @@ export const modules = [
       'Two-way integration with an existing service desk during migration',
     ],
     connects: 'Fulfilling a request can check out an asset, draw stock, or raise a purchase, in one traceable chain.',
-    status: 'Planned. Not yet available.',
+    status: 'Foundation built: change records, and service requests with priorities and response targets, through the API. Catalogue, breach handling and incident lineage are on the roadmap.',
   },
   {
     slug: 'erp',
