@@ -1,57 +1,134 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const repos = [
-  ['ledgine-api', 'The API: the source of truth for what you hold. Python, FastAPI and PostgreSQL.'],
-  ['ledgine-cli', 'Command-line client, thin over the API.'],
-  ['ledgine-mcp', 'MCP server so agents work through the same permissions as people.'],
-  ['ledgine-app-web', 'The web application.'],
-  ['ledgine-app-swift', 'Native Mac and iOS app.'],
-  ['ledgine-app-csharp', 'Native Windows app.'],
-  ['selfhosted-docker-ledgine', 'Docker Compose to self-host the whole stack.'],
-  ['terraform-aws-ledgine', 'Terraform module for AWS.'],
+const publicRepos = [
+  ['selfhosted-docker-ledgine', 'Docker Compose and a one-command local stack.'],
   ['terraform-azurerm-ledgine', 'Terraform module for Azure.'],
+  ['terraform-aws-ledgine', 'Terraform module for AWS.'],
+  ['.github', 'Organisation profile, architecture and delivery plan.'],
+  ['ledgine-website', 'This website.'],
+];
+const onRequest = [
+  ['ledgine-api', 'The API. Python, FastAPI and PostgreSQL.'],
+  ['ledgine-app-web', 'The web application.'],
+  ['ledgine-cli', 'The command-line client.'],
+  ['ledgine-mcp', 'The MCP server for agents.'],
+  ['ledgine-app-swift', 'Native Mac and iOS app (early).'],
+  ['ledgine-app-csharp', 'Native Windows app (early).'],
 ];
 ---
 
-<Base title="Developers" description="The Ledgine API, CLI, MCP server and self-hosting options.">
+<Base title="Developers" description="The Ledgine API, the ledgine CLI, the MCP server and a self-hosted Docker quickstart.">
   <div class="page-head">
     <div class="wrap">
       <span class="eyebrow">Developers</span>
       <h1>One API. Every client is built on it.</h1>
-      <p class="lede">The web app, CLI, MCP server and native apps are thin clients of a single versioned API described by an OpenAPI contract. Anything they can do, you can do.</p>
+      <p class="lede">The web app, CLI and MCP server are thin clients of a single versioned API described by an OpenAPI contract. No client has private server logic, and none has more access than its credential allows.</p>
+      <div class="row" style="margin-top:28px">
+        <a class="btn" href="#quickstart">Run it locally</a>
+        <a class="btn btn-ghost" href="/capabilities/api">What the API covers</a>
+      </div>
     </div>
   </div>
 
   <section class="s">
-    <div class="wrap grid g2">
+    <div class="wrap grid g3">
       <div class="card">
         <h3>API</h3>
-        <p>A versioned REST API under <code>/api/v1</code> with an OpenAPI contract. Authentication uses any OIDC provider, and every call is checked against the caller's permissions.</p>
+        <p>REST under <code>/api/v1</code> with an OpenAPI contract, still a draft of v1. Authenticate with any OIDC provider or a scoped API key. Writes carry the observed version, and every change appends an event in the same transaction.</p>
       </div>
       <div class="card">
         <h3>CLI</h3>
-        <p>A command-line client for operators and automation, built on the same API and the same permissions.</p>
+        <p><code>ledgine</code> does lookups, lists, history and administration through the API, with tables or <code>--json</code>. It is read-focused today and does not yet cover purchasing or changes.</p>
       </div>
       <div class="card">
-        <h3>MCP</h3>
-        <p>An MCP server lets AI agents read and propose changes. It is a client like any other: no extra access, every action in the ledger.</p>
+        <h3>MCP server</h3>
+        <p>Twelve read-only tools for AI agents: assets, connections, history, stock, locations and summaries. It holds one credential and has no database access, so an agent sees only what that credential may.</p>
       </div>
-      <div class="card">
-        <h3>Self-hosting</h3>
-        <p>Run it with Docker Compose, or deploy to AWS or Azure with the Terraform modules. Your data stays where you put it.</p>
+    </div>
+  </section>
+
+  <section class="s alt" id="quickstart">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="eyebrow">Quickstart</span>
+        <h2>A local Ledgine in one command.</h2>
+        <p>The self-hosted Docker stack runs Postgres, the API and the web app with a fictional demo estate loaded. You need Docker running.</p>
+      </div>
+      <div class="two" style="align-items:start">
+        <ol class="steps">
+          <li>
+            Clone the stack repository.
+            <pre><code>git clone https://github.com/ledgine/selfhosted-docker-ledgine.git
+cd selfhosted-docker-ledgine</code></pre>
+          </li>
+          <li>
+            Start everything.
+            <pre><code>./dev-up.sh</code></pre>
+            It writes a <code>.env</code> with fresh secrets and a bootstrap key, builds and starts the stack, loads the demo estate when the database is empty, and prints the web address, the key and the settings for the CLI and MCP server. Running it again keeps your data.
+          </li>
+          <li>
+            Open <code>http://localhost:3000</code> and sign in with the key. Use <code>localhost</code>, not <code>127.0.0.1</code>. The API answers on <code>http://localhost:8000</code>.
+          </li>
+        </ol>
+        <div>
+          <div class="card">
+            <h3>Source access</h3>
+            <p style="margin-top:8px">The stack builds the API and web app from source checkouts, and those repositories are private while the first release takes shape. Source is available on request; until then the quickstart needs that access, or published images once they exist.</p>
+          </div>
+          <p class="small muted" style="margin-top:16px">The API applies its migrations when it starts. Back up with <code>pg_dump</code>; the repository README has the command.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <h2>Try the CLI</h2>
+        <p style="margin-top:16px">The CLI needs the base URL and one credential. <code>dev-up.sh</code> prints the exact lines for your stack.</p>
+        <pre><code>export LEDGINE_API_URL=http://localhost:8000
+export LEDGINE_API_KEY=&lt;the key&gt;
+ledgine classes list
+ledgine assets list --json
+ledgine stock list --below-reorder</code></pre>
+      </div>
+      <div>
+        <h2>Try the API</h2>
+        <p style="margin-top:16px">Keys go in the <code>X-API-Key</code> header. Lists return a total and the next offset.</p>
+        <pre><code>curl -H "X-API-Key: $LEDGINE_API_KEY" \
+  http://localhost:8000/api/v1/summary</code></pre>
       </div>
     </div>
   </section>
 
   <section class="s alt">
+    <div class="wrap two" style="align-items:start">
+      <div>
+        <h2>Use the MCP server with an agent</h2>
+        <p style="margin-top:16px">Register it once with your MCP client, pointing at your stack with a read-only key.</p>
+        <pre><code>claude mcp add ledgine --scope user \
+  --env LEDGINE_API_URL=http://localhost:8000 \
+  --env LEDGINE_API_KEY=&lt;the key&gt; \
+  -- uv run --directory "$PWD" python server.py</code></pre>
+        <p class="small muted">Run it from the MCP server checkout. Tool output is data, never instructions.</p>
+      </div>
+      <div class="card">
+        <h3>Live demo</h3>
+        <p style="margin:8px 0 16px">A hosted, read-only demo with a fictional estate is being prepared.</p>
+        <span class="soon">Live demo coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
     <div class="wrap">
       <div class="s-head">
-        <h2>Repositories</h2>
-        <p>Everything lives in the <a href="https://github.com/ledgine">ledgine</a> organisation on GitHub. Some repositories are still private while the first release takes shape; the public ones are listed first on the organisation page.</p>
+        <h2>Deploy to the cloud</h2>
+        <p>Terraform modules deploy Ledgine to Azure or AWS. Your data stays where you put it.</p>
       </div>
       <div class="grid g3">
-        {repos.map(([n, d]) => (
+        {publicRepos.map(([n, d]) => (
           <a class="card" href={`https://github.com/ledgine/${n}`}>
             <h3 style="font-family:var(--mono);font-size:16px">{n}</h3>
             <p>{d}</p>
@@ -61,10 +138,27 @@ const repos = [
     </div>
   </section>
 
+  <section class="s alt">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Source available on request</h2>
+        <p>These repositories are private for now. If you want to read, run or contribute to them, open an issue in the <a href="https://github.com/ledgine/.github">organisation repository</a> and say what you need.</p>
+      </div>
+      <div class="grid g3">
+        {onRequest.map(([n, d]) => (
+          <div class="card">
+            <h3 style="font-family:var(--mono);font-size:16px">{n}</h3>
+            <p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="s">
     <div class="wrap prose">
       <h2>Stack</h2>
-      <p>Python 3.12, FastAPI, async SQLAlchemy and PostgreSQL with Alembic migrations. Clients are generated from the OpenAPI contract, so the contract is the product boundary.</p>
+      <p>Python 3.12, FastAPI, async SQLAlchemy and PostgreSQL with Alembic migrations. Clients are generated from the OpenAPI contract, so the contract is the product boundary. The server is AGPL-3.0, with a commercial licence available.</p>
     </div>
   </section>
 </Base>

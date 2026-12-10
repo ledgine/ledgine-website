@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { modules } from '../../data/modules.js';
+import { capabilities } from '../../data/capabilities.js';
 
 export function getStaticPaths() {
   return modules.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 }
 const { m } = Astro.props;
+const cap = capabilities.find((c) => c.moduleSlug === m.slug || (m.slug === 'erp' && c.slug === 'procurement-erp'));
 ---
 
 <Base title={m.name} description={`${m.name} in Ledgine: ${m.line}`}>
@@ -31,6 +33,7 @@ const { m } = Astro.props;
         <p style="margin-top:8px">{m.connects}</p>
         <p style="margin:22px 0 8px"><span class="status">Status</span></p>
         <p>{m.status}</p>
+        {cap && <p style="margin-top:18px"><a href={`/capabilities/${cap.slug}`}>Full capability list</a></p>}
       </div>
     </div>
   </section>

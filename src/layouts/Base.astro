@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import Wordmark from '../components/Wordmark.astro';
 import { modules } from '../data/modules.js';
+import { capabilities } from '../data/capabilities.js';
 
 interface Props {
   title: string;
@@ -15,6 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const nav = [
   { href: '/modules/inventory', label: 'Modules', match: '/modules' },
+  { href: '/capabilities', label: 'Capabilities', match: '/capabilities' },
   { href: '/compare', label: 'Compare', match: '/compare' },
   { href: '/developers', label: 'Developers', match: '/developers' },
   { href: '/open-source', label: 'Open source', match: '/open-source' },
@@ -88,8 +90,15 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
           </ul>
         </div>
         <div>
+          <p class="foot-h">Capabilities</p>
+          <ul>
+            {capabilities.map((c) => <li><a href={`/capabilities/${c.slug}`}>{c.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
           <p class="foot-h">Project</p>
           <ul>
+            <li><a href="/capabilities">Capabilities</a></li>
             <li><a href="/compare">Compare</a></li>
             <li><a href="/developers">Developers</a></li>
             <li><a href="/open-source">Open source</a></li>

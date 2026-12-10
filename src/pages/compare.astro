@@ -1,38 +1,110 @@
 ---
 import Base from '../layouts/Base.astro';
+import { asOf } from '../data/capabilities.js';
 
-const rows = [
+const overview = [
   ['Primary focus', 'IT asset management: tracking, assignment, checkout, licences, accessories, consumables, audits.', 'Network source of truth: IPAM, DCIM, racks, devices, cabling.', 'Open-source ERP: accounting, stock, buying, selling, manufacturing, HR, projects.', 'Shared ledger and orchestration across inventory, assets, CMDB, procurement, tickets and ERP.'],
-  ['Change history', 'Activity log per record.', 'Change log per object.', 'Version and audit trail per document.', 'Event ledger written in the same transaction as every change.'],
+  ['Change history', 'Activity log per record.', 'Change log per object.', 'Version and audit trail per document.', 'Event ledger written in the same transaction as every change; reads as of an earlier moment.'],
   ['Integration model', 'REST API.', 'REST and GraphQL API, webhooks.', 'REST API, hooks.', 'Public API; adapters with explicit field authority; MCP server and CLI.'],
   ['Licence', 'AGPL-3.0.', 'Apache-2.0.', 'GPL-3.0.', 'AGPL-3.0, commercial licence available.'],
+  ['Maturity', 'Widely deployed, long track record.', 'Widely deployed, long track record.', 'Widely deployed, long track record.', 'Early development.'],
 ];
+
+// Ledgine column carries a status that matches the capability pages.
+const areas = [
+  ['Asset checkout, custody history, audits', 'Core strength.', 'Not its focus.', 'An assets module exists.', ['available', 'Checkout and checkin with immutable history; audit records with intervals and a due queue.'], 'itam'],
+  ['Licences and seats', 'Core strength.', 'Not its focus.', 'Not its focus.', ['available', 'Licences, seats and seat history under contracts.'], 'itam'],
+  ['Depreciation', 'Supported.', 'Not its focus.', 'Supported in its assets module.', ['roadmap', 'Not built.'], 'itam'],
+  ['Predefined kits', 'Supported.', 'Not its focus.', 'Not its focus.', ['roadmap', 'Not built.'], 'itam'],
+  ['Import from an existing system', 'Import and export tooling.', 'Bulk import.', 'Data import tooling.', ['available', 'A migration importer for Snipe-IT exports with a dry-run plan.'], 'itam'],
+  ['Locations, racks and cabling', 'Locations only.', 'Core strength, with a deep model.', 'Not its focus.', ['partial', 'Location tree, racks with placements, cables and a bounded trace.'], 'cmdb'],
+  ['IP address management', 'Not its focus.', 'Core strength: prefixes, addresses, ranges, VLANs, VRFs.', 'Not its focus.', ['partial', 'VRFs and prefixes only. Addresses, ranges and VLANs are on the roadmap.'], 'cmdb'],
+  ['Power, circuits, virtualization', 'Not its focus.', 'Core strength.', 'Not its focus.', ['roadmap', 'Not built.'], 'cmdb'],
+  ['Dependency graph between things and services', 'Not its focus.', 'Cable and path graphs.', 'Not its focus.', ['available', 'Typed relations, reviewed proposals and a bounded dependency graph.'], 'cmdb'],
+  ['Requisition, order, receipt, invoice', 'Not its focus.', 'Not its focus.', 'Core strength.', ['available', 'The full chain, with a read-only three-way match report.'], 'procurement-erp'],
+  ['RFQ, supplier scorecard', 'Not its focus.', 'Not its focus.', 'Supported.', ['roadmap', 'Not built.'], 'procurement-erp'],
+  ['Stock, reorder, warehouses, valuation', 'Consumables and accessories.', 'Not its focus.', 'Core strength.', ['partial', 'Counted stock and reorder with on-order awareness. Lots, reservations and valuation are on the roadmap.'], 'procurement-erp'],
+  ['Contracts and renewals', 'Licence and maintenance records.', 'Not its focus.', 'Supported.', ['available', 'Contract register with terms, files and renewal reminders; a renewal pipeline is on the roadmap.'], 'procurement-erp'],
+  ['General ledger, payroll, manufacturing, HR', 'Not its focus.', 'Not its focus.', 'Core strength.', ['roadmap', 'Not planned today. Ledgine is designed to exchange records with a finance system.'], 'procurement-erp'],
+  ['Service requests and SLAs', 'Not its focus.', 'Not its focus.', 'A support module exists.', ['partial', 'A foundation: requests, priorities and response targets. Catalogue and breach handling are on the roadmap.'], 'service-desk'],
+  ['Change records with approval and rollback', 'Not its focus.', 'Change log per object.', 'Document workflows.', ['available', 'Plan, approve, apply, verify and roll back, recorded as events.'], 'service-desk'],
+  ['API, CLI, MCP server for agents', 'REST API.', 'REST and GraphQL APIs.', 'REST API.', ['partial', 'Full REST API. The CLI and MCP server are read-focused today.'], 'api'],
+];
+const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' };
 ---
 
-<Base title="Compare" description="How Ledgine compares with Snipe-IT, NetBox and ERPNext, with an honest account of what each does well.">
+<Base title="Compare" description="How Ledgine compares with Snipe-IT, NetBox and ERPNext, area by area, with an honest account of what each does well and what Ledgine does not yet do.">
   <div class="page-head">
     <div class="wrap">
       <span class="eyebrow">Compare</span>
       <h1>Good tools, different centres of gravity.</h1>
       <p class="lede">
-        A factual orientation, not a ranking. Descriptions come from each project's public documentation; check them for current detail. Ledgine is in early development, so this compares scope and design, not maturity.
+        A factual orientation, not a ranking. Descriptions of other tools come from their public documentation; check it for current detail. Ledgine is in early development, so this compares scope and design, not maturity. The Ledgine column is status as of {asOf}.
       </p>
     </div>
   </div>
 
   <section class="s">
     <div class="wrap">
+      <h2 style="margin-bottom:24px">At a glance</h2>
       <div class="tablewrap">
         <table>
           <thead><tr><th scope="col"></th><th scope="col">Snipe-IT</th><th scope="col">NetBox</th><th scope="col">ERPNext</th><th scope="col">Ledgine</th></tr></thead>
           <tbody>
-            {rows.map((r) => (
+            {overview.map((r) => (
               <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>
             ))}
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <section class="s alt">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Area by area</h2>
+        <p>Where each tool is strongest, and where Ledgine stands today. The reference tools are mature in their own areas; where Ledgine says roadmap or partial, use the tool that does the job.</p>
+      </div>
+      <div class="tablewrap">
+        <table style="min-width:960px">
+          <thead><tr><th scope="col">Area</th><th scope="col">Snipe-IT</th><th scope="col">NetBox</th><th scope="col">ERPNext</th><th scope="col">Ledgine today</th></tr></thead>
+          <tbody>
+            {areas.map((a) => (
+              <tr>
+                <td>{a[0]}</td><td>{a[1]}</td><td>{a[2]}</td><td>{a[3]}</td>
+                <td>
+                  <span class={`pill pill-${a[4][0]}`}>{label[a[4][0]]}</span>
+                  <div class="small" style="margin-top:8px">{a[4][1]} <a href={`/capabilities/${a[5]}`}>Details</a></div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p class="small muted" style="margin-top:16px">Corrections are welcome through an issue on GitHub.</p>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>When to choose which</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <h3>Snipe-IT</h3>
+          <p>Choose it if asset tracking, checkout and licences are the whole need and you want a focused, proven tool. Ledgine can import a Snipe-IT export, so a later move does not lose history.</p>
+        </div>
+        <div class="card">
+          <h3>NetBox</h3>
+          <p>Choose it for network documentation: addressing, VLANs, circuits, power and a deep device model. Ledgine's network model is far shallower, and the two can be used side by side.</p>
+        </div>
+        <div class="card">
+          <h3>ERPNext</h3>
+          <p>Choose it if you need full accounting, manufacturing or HR. Ledgine covers the purchasing and contract record behind IT and infrastructure, not the whole business.</p>
+        </div>
+      </div>
     </div>
   </section>
 
