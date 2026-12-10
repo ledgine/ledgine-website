@@ -1,0 +1,61 @@
+/* Design tokens. Palette A: warm energetic, coral and orange over deep navy.
+   Every colour on the site comes from these variables, so retuning for the logo means editing this file only. */
+:root {
+  --paper: #fffaf5;
+  --paper-2: #fff0e3;
+  --card: #ffffff;
+  --ink: #14213d;
+  --ink-2: #44506b;
+  --rule: #f0d9c6;
+  --accent: #c2380f;
+  --accent-ink: #ffffff;
+  --accent-soft: #fff1e8;
+  --accent-2: #ff7a45;
+  --ok: #1f6b45;
+  --glow-1: #ffc9a8;
+  --glow-2: #ffe2b8;
+  --pre-bg: #14213d;
+  --pre-ink: #fff0e3;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #0b1530;
+    --paper-2: #101d3d;
+    --card: #14244a;
+    --ink: #fff4ea;
+    --ink-2: #b7c0d9;
+    --rule: #27386a;
+    --accent: #ff8a5c;
+    --accent-ink: #1a0a02;
+    --accent-soft: #3a2433;
+    --accent-2: #ff6b3d;
+    --ok: #6fdc9f;
+    --glow-1: #5a2a2f;
+    --glow-2: #1d2f66;
+    --pre-bg: #070e22;
+    --pre-ink: #fff0e3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #0b1530;
+  --paper-2: #101d3d;
+  --card: #14244a;
+  --ink: #fff4ea;
+  --ink-2: #b7c0d9;
+  --rule: #27386a;
+  --accent: #ff8a5c;
+  --accent-ink: #1a0a02;
+  --accent-soft: #3a2433;
+  --accent-2: #ff6b3d;
+  --ok: #6fdc9f;
+  --glow-1: #5a2a2f;
+  --glow-2: #1d2f66;
+  --pre-bg: #070e22;
+  --pre-ink: #fff0e3;
+  color-scheme: dark;
+}
