@@ -97,7 +97,7 @@ p { margin: 0 0 1em; }
 .hero > .wrap { position: relative; z-index: 1; }
 .pron { font: 15px var(--mono); color: var(--ink-2); margin: 18px 0 28px; }
 .pron b { color: var(--ink); font-weight: 600; }
-.hero h1 { max-width: 14em; }
+.hero h1 { max-width: 17em; font-size: clamp(36px, 5.6vw, 66px); text-wrap: balance; }
 .hero .lede { margin: 24px 0 36px; }
 .hero h1 em { font-style: italic; color: var(--accent); }
 

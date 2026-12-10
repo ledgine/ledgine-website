@@ -2,12 +2,10 @@
 import Base from '../layouts/Base.astro';
 
 const rows = [
-  ['Focus', 'Hardware and software asset tracking, with check-in and check-out.', 'Source of truth for network infrastructure: DCIM and IPAM.', 'Full business suite: accounting, stock, manufacturing, HR, CRM and more.', 'One record across inventory, procurement, assets, CMDB, tickets and ERP.'],
-  ['Maturity', 'Widely deployed and well documented.', 'Widely deployed, large plugin ecosystem.', 'Widely deployed, built on the Frappe framework.', 'In early development. Not yet a drop-in replacement for any of them.'],
-  ['Change history', 'Activity log of actions on assets.', 'Change log of object creates, updates and deletes.', 'Version tracking per document type.', 'A ledger entry for every change, designed to be versioned, attributable and reversible.'],
-  ['Integration model', 'REST API and webhooks; asset-centric.', 'REST and GraphQL APIs, webhooks, plugins.', 'REST API and the Frappe framework for customisation.', 'Orchestrates other systems through an engine with explicit authority and provenance per integration.'],
-  ['Agents and clients', 'Web app and API.', 'Web app and API.', 'Web app and API.', 'One API for web, CLI, MCP server and native Mac and Windows apps.'],
-  ['Licence', 'AGPL-3.0.', 'Apache 2.0.', 'GPL-3.0.', 'AGPL-3.0 with a commercial licence available.'],
+  ['Primary focus', 'IT asset management: tracking, assignment, checkout, licences, accessories, consumables, audits.', 'Network source of truth: IPAM, DCIM, racks, devices, cabling.', 'Open-source ERP: accounting, stock, buying, selling, manufacturing, HR, projects.', 'Shared ledger and orchestration across inventory, assets, CMDB, procurement, tickets and ERP.'],
+  ['Change history', 'Activity log per record.', 'Change log per object.', 'Version and audit trail per document.', 'Event ledger written in the same transaction as every change.'],
+  ['Integration model', 'REST API.', 'REST and GraphQL API, webhooks.', 'REST API, hooks.', 'Public API; adapters with explicit field authority; MCP server and CLI.'],
+  ['Licence', 'AGPL-3.0.', 'Apache-2.0.', 'GPL-3.0.', 'AGPL-3.0, commercial licence available.'],
 ];
 ---
 
@@ -17,9 +15,7 @@ const rows = [
       <span class="eyebrow">Compare</span>
       <h1>Good tools, different centres of gravity.</h1>
       <p class="lede">
-        Snipe-IT, NetBox and ERPNext each do their own job well, and many teams run them happily. Ledgine takes a different
-        approach: one connected record across the jobs they split. Here is where the approaches differ. Ledgine is early, so
-        read this as design intent rather than a feature-for-feature claim.
+        A factual orientation, not a ranking. Descriptions come from each project's public documentation; check them for current detail. Ledgine is in early development, so this compares scope and design, not maturity.
       </p>
     </div>
   </div>
@@ -36,16 +32,17 @@ const rows = [
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:16px">Descriptions of other projects reflect their public documentation and may change. Corrections are welcome through an issue on GitHub.</p>
+      <p class="small muted" style="margin-top:16px">Corrections are welcome through an issue on GitHub.</p>
     </div>
   </section>
 
   <section class="s alt">
     <div class="wrap prose">
-      <h2>When to choose what</h2>
-      <p><strong>Choose Snipe-IT</strong> when you want a focused, mature asset tracker today. <strong>Choose NetBox</strong> when network modelling and IP address management are the job. <strong>Choose ERPNext</strong> when you need a full accounting and operations suite.</p>
-      <p><strong>Follow Ledgine</strong> if you want assets, infrastructure, stock, purchasing and requests to share one history, and you want a platform that coordinates your other systems rather than replacing them in one move. You can run it alongside the others while it matures.</p>
+      <h2>Complementary, usually</h2>
+      <p>Where they overlap, the relationship is usually complementary. Teams that already run one of them can keep it: Ledgine is designed to read from it, reconcile against it and keep source identities, and an importer for Snipe-IT exports exists in the API repository.</p>
+      <p>Where a team wants one shared record across asset, network, purchasing and service work, Ledgine aims to cover that ground itself over time.</p>
       <p><a class="btn" href="https://github.com/ledgine">Follow Ledgine on GitHub</a></p>
+      <p class="small muted">All product names belong to their respective owners. Ledgine is not affiliated with or endorsed by them.</p>
     </div>
   </section>
 </Base>

@@ -13,7 +13,7 @@ export const modules = [
       'Barcode and label support for the people doing the counting',
     ],
     connects: 'A received purchase order creates stock; a service request draws it down; an asset record can be built from either.',
-    status: 'Foundation in place; stores and counting workflows are in active development.',
+    status: 'Implemented: counted stock, stores, locations and loans.',
   },
   {
     slug: 'procurement',
@@ -29,7 +29,7 @@ export const modules = [
       'Budgets and commitments visible at the point of request',
     ],
     connects: 'Receipts create inventory and assets with their purchase, warranty and cost already attached.',
-    status: 'Design complete; implementation follows the inventory and asset foundation.',
+    status: 'Specified and partly built.',
   },
   {
     slug: 'assets',
@@ -46,7 +46,7 @@ export const modules = [
       'Import and reconcile from an existing asset system without losing history',
     ],
     connects: 'An asset is a configuration item as well: the same record carries its dependencies, owner and cost.',
-    status: 'Core model implemented; checkout, audits and reconciliation tooling in development.',
+    status: 'Implemented: devices, assignment, lifecycle and relationships. Licences, warranties, leases and audits are being built out.',
   },
   {
     slug: 'cmdb',
@@ -63,7 +63,7 @@ export const modules = [
       'Sensitive topology protected across maps, search, exports and the API',
     ],
     connects: 'Change control reads the dependency graph; tickets point at the configuration items they concern.',
-    status: 'Physical topology foundation in place; full DCIM and IPAM depth is a stated goal, not yet a claim.',
+    status: 'Implemented: relationships and event history. Wider network and dependency depth is in progress.',
   },
   {
     slug: 'tickets',
@@ -79,7 +79,7 @@ export const modules = [
       'Two-way integration with an existing service desk during migration',
     ],
     connects: 'Fulfilling a request can check out an asset, draw stock, or raise a purchase, in one traceable chain.',
-    status: 'In design and early implementation.',
+    status: 'Planned. Not yet available.',
   },
   {
     slug: 'erp',
@@ -95,6 +95,6 @@ export const modules = [
       'Export and integration with the finance system you already trust',
     ],
     connects: 'The same purchase that created the stock and the asset carries the commercial record.',
-    status: 'Longest-range module. It builds on the others and is not yet available.',
+    status: 'Contracts and financial records are specified and partly built. Wider ERP is planned.',
   },
 ];

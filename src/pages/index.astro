@@ -11,15 +11,14 @@ const entries = [
 ];
 ---
 
-<Base title="Ledgine: everything you have, connected">
+<Base title="Ledgine: one ledger for what you hold, one engine for what you run" description="Ledgine is an operations platform for inventory, procurement, assets, CMDB, tickets and ERP. Every change is written to a versioned, attributable, reversible ledger, and an engine orchestrates the systems you already run.">
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">Inter-systems orchestration</span>
-      <h1>Everything you have, <em>connected.</em></h1>
-      <p class="pron"><b>Ledgine</b> · ledger + engine · pronounced <b>/ˈlɛdʒ.ənd/</b>, "legend"</p>
+      <span class="eyebrow">The ledger and engine for your organization</span>
+      <h1>One ledger for what you hold. <em>One engine for what you run.</em></h1>
+      <p class="pron"><b>Ledgine</b> · ledger + engine · pronounced <b>"legend"</b> (LEJ-ənd)</p>
       <p class="lede">
-        The modern orchestration operating system for inventory, procurement, asset management, CMDB, tickets and ERP.
-        One engine that records every change and coordinates the systems you already run.
+        An operations platform for inventory, procurement, asset management, configuration management, service tickets and ERP. Every record lives in one shared model, and an engine on top orchestrates the systems you already run, so a purchase can become stock, an asset, a contract and a ticket without anyone copying data between tools.
       </p>
       <div class="row">
         <a class="btn" href="https://github.com/ledgine">View on GitHub</a>
@@ -34,8 +33,7 @@ const entries = [
         <span class="eyebrow">The ledger</span>
         <h2>Every change is an entry. Every entry has an owner.</h2>
         <p class="lede" style="margin-top:18px">
-          Ledgine keeps a versioned, attributable and reversible ledger of everything that happens to a record.
-          You can see who did what and when, ask why, and put it back.
+          Each write commits the new state and an immutable event in the same transaction. History is versioned, attributable (who, when, why) and reversible, and it can rebuild current state.
         </p>
         <ul class="ticks">
           <li>Versioned: any record can be read as it stood at an earlier moment</li>
@@ -59,7 +57,7 @@ const entries = [
       <div class="s-head">
         <span class="eyebrow">Six modules, one record</span>
         <h2>An asset, a purchase and a request are the same thing seen from different sides.</h2>
-        <p>Modules share identity, history and permissions, so there is nothing to reconcile between them.</p>
+        <p>Modules share identity, history and permissions, so there is nothing to reconcile between them. Ledgine is in early development: some modules are implemented, others are specified or planned, and each page says which.</p>
       </div>
       <div class="grid g3">
         {modules.map((m) => (
@@ -77,23 +75,43 @@ const entries = [
   <section class="s">
     <div class="wrap">
       <div class="s-head">
-        <span class="eyebrow">Why Ledgine</span>
-        <h2>Built to be the engine behind the systems you already have.</h2>
+        <span class="eyebrow">What makes it different</span>
+        <h2>Built to coordinate the systems you keep, not to demand a rip-and-replace.</h2>
       </div>
       <div class="grid g3">
         <div class="card">
-          <h3>One engine, many systems</h3>
-          <p>Ledgine orchestrates your service desk, directory, finance and device tools. It owns the record and coordinates the rest, with explicit authority and provenance on every integration.</p>
+          <h3>A ledger of every change</h3>
+          <p>History is versioned, attributable and reversible, and it can rebuild current state.</p>
         </div>
         <div class="card">
-          <h3>API-first</h3>
-          <p>The web app, the CLI, the MCP server and the native clients all use one versioned API, with the same permissions and the same rules.</p>
+          <h3>One engine, other systems</h3>
+          <p>Integrations are adapters on the public API, with stable identities and explicit authority over each field.</p>
         </div>
         <div class="card">
-          <h3>Native where it counts</h3>
-          <p>A web app for everyone, plus native Mac and Windows clients for the people who live in it all day, and an MCP server for agents.</p>
+          <h3>API-first, one contract</h3>
+          <p>The CLI, an MCP server for agents, native Mac and Windows apps and the web app share one set of permissions and rules. No client has private server logic.</p>
+        </div>
+        <div class="card">
+          <h3>Open and self-hostable</h3>
+          <p>AGPL-3.0, with a commercial licence for organizations that cannot use AGPL. Run it with Docker Compose, or deploy to Azure or AWS with the Terraform modules.</p>
+        </div>
+        <div class="card">
+          <h3>Access you can inspect</h3>
+          <p>Permissions are enforced in the API, and anyone can ask who has access to a record and why.</p>
+        </div>
+        <div class="card">
+          <h3>Early, and honest about it</h3>
+          <p>Inventory, assets, stock, loans, relationships, event history, the API and the web app are implemented. Procurement, contracts and service workflows are partly built; tickets and wider ERP are planned.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="s alt">
+    <div class="wrap prose">
+      <span class="eyebrow">The name</span>
+      <h2>Ledger plus engine, pronounced "legend".</h2>
+      <p style="margin-top:18px">The ledger is the record: every asset, purchase, relationship and change, kept as history you can read and verify. The engine is what acts on it: workflows, approvals and integrations that move work between systems. The name also echoes the Latin <em>legenda</em>, "things to be read": records that stay legible and connected.</p>
     </div>
   </section>
 
