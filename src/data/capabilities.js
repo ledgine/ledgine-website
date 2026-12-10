@@ -174,7 +174,7 @@ export const capabilities = [
     moduleSlug: 'tickets',
     line: 'Change records are built; service requests have a foundation.',
     summary:
-      'Change control is implemented with plans, approvals, steps and rollback. A native service-request foundation has just landed: priorities with response and resolution targets, and requests that name the items they affect. A catalogue and full incident handling are still ahead.',
+      'Change control, the heart of information technology service management (ITSM), is implemented with plans, approvals, steps and rollback. A native service-request foundation has just landed: priorities with response and resolution targets, and requests that name the items they affect. A catalogue and full incident handling are still ahead.',
     compare: 'a typical service desk',
     groups: [
       {
