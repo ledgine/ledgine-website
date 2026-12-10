@@ -1,83 +1,70 @@
-/* Design tokens, palette A: warm coral and amber on espresso and cream, no blue.
-   Every colour on the site comes from these variables, so retuning for the logo means editing this file only.
-   Text pairs are checked for the AA contrast ratio (4.5 to 1) in light and dark. */
+/* Design tokens: warm coral and amber on cream and espresso, no blue anywhere.
+   Every colour on the site comes from this file, so retuning for the logo means editing it only.
+   Each token is written once as light-dark(light, dark); the colour-scheme below picks the side.
+   Text pairs are checked for the AA contrast ratio (4.5 to 1) in both modes. */
 :root {
-  --paper: #fffaf3;
-  --paper-2: #ffeedd;
-  --band: #ffe0c7;
-  --card: #ffffff;
-  --ink: #1f1a17;
-  --ink-2: #5a4d44;
-  --rule: #f0d8bf;
-  --accent: #ff5a1f;
+  color-scheme: light dark;
+
+  /* surfaces */
+  --paper: light-dark(#fffaf3, #1a1512);
+  --paper-2: light-dark(#fff3e4, #221b17);
+  --band: light-dark(#fff1e0, #231a15);
+  --card: light-dark(#ffffff, #2a211b);
+  --card-2: light-dark(#fffaf3, #31261f);
+  --rule: light-dark(#f1dfca, #44352b);
+  --rule-strong: light-dark(#e6cba9, #5a463a);
+
+  /* text */
+  --ink: light-dark(#1f1a17, #fff4e6);
+  --ink-2: light-dark(#5a4d44, #cdbcad);
+  --ink-3: light-dark(#7a6a5e, #a8978a);
+
+  /* brand */
+  --accent: light-dark(#ff5a1f, #ff6a3d);
   --accent-ink: #1f1a17;
-  --accent-text: #b9370a;
-  --accent-soft: #ffe6d6;
+  --focus: light-dark(#b9370a, #ffb020);
+  --accent-text: light-dark(#b9370a, #ff9468);
+  --accent-soft: light-dark(#ffe9db, #3b2318);
   --accent-2: #ffb020;
-  --ok: #1f6b45;
-  --hero-a: #ff5a1f;
-  --hero-b: #ffb020;
-  --hero-ink: #1f1a17;
-  --hero-btn-bg: #1f1a17;
-  --hero-btn-ink: #fff4e6;
-  --pre-bg: #2a211c;
+  --accent-2-soft: light-dark(#fff1cf, #3a2c12);
+  --grad: linear-gradient(120deg, #ff5a1f 0%, #ff8a1f 55%, #ffb020 100%);
+  --grad-text: linear-gradient(100deg, light-dark(#d4400a, #ff7a4d) 0%, light-dark(#c85f00, #ffb020) 100%);
+  --glow-1: light-dark(rgba(255, 106, 40, 0.28), rgba(255, 106, 40, 0.22));
+  --glow-2: light-dark(rgba(255, 176, 32, 0.34), rgba(255, 176, 32, 0.16));
+
+  /* status */
+  --ok: light-dark(#1d6a43, #6fdc9f);
+  --ok-soft: light-dark(#e3f4ea, #1c3326);
+  --warn: light-dark(#8a4b00, #ffc766);
+  --warn-soft: light-dark(#fff0d1, #3a2a10);
+  --bad: light-dark(#a02a14, #ff9a85);
+  --bad-soft: light-dark(#ffe3dc, #3d2019);
+
+  /* code */
+  --pre-bg: light-dark(#2a211c, #130e0b);
   --pre-ink: #fff4e6;
-  --hero-underline: #fff4e6;
-  --shadow: rgba(31, 26, 23, 0.35);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* depth */
+  --shadow-s: 0 1px 2px light-dark(rgba(60, 30, 10, 0.08), rgba(0, 0, 0, 0.4));
+  --shadow-m: 0 10px 30px -12px light-dark(rgba(90, 40, 10, 0.25), rgba(0, 0, 0, 0.6));
+  --shadow-l: 0 30px 80px -24px light-dark(rgba(120, 50, 10, 0.38), rgba(0, 0, 0, 0.75));
+
+  /* type: one family with a clear scale; monospace only for code and data */
+  --sans: "Inter Variable", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: light;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: clamp(1.125rem, 1.6vw, 1.3125rem);
+  --t-h3: 1.1875rem;
+  --t-h2: clamp(1.75rem, 3.4vw, 2.75rem);
+  --t-h1: clamp(2.5rem, 5.6vw, 4.5rem);
+
+  /* shape */
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 18px;
+  --r-xl: 26px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #1f1a17;
-    --paper-2: #2a211c;
-    --band: #3a2316;
-    --card: #33281f;
-    --ink: #fff4e6;
-    --ink-2: #cbb9aa;
-    --rule: #4d3d33;
-    --accent: #ff6a3d;
-    --accent-ink: #1f1a17;
-    --accent-text: #ff8a5c;
-    --accent-soft: #47291d;
-    --accent-2: #ffb020;
-    --ok: #6fdc9f;
-    --hero-a: #ff5a1f;
-    --hero-b: #ffb020;
-    --hero-ink: #1f1a17;
-    --hero-btn-bg: #1f1a17;
-    --hero-btn-ink: #fff4e6;
-    --pre-bg: #15100d;
-    --pre-ink: #fff4e6;
-    --hero-underline: #fff4e6;
-    --shadow: rgba(0, 0, 0, 0.6);
-    color-scheme: dark;
-  }
-}
-:root[data-theme='dark'] {
-  --paper: #1f1a17;
-  --paper-2: #2a211c;
-  --band: #3a2316;
-  --card: #33281f;
-  --ink: #fff4e6;
-  --ink-2: #cbb9aa;
-  --rule: #4d3d33;
-  --accent: #ff6a3d;
-  --accent-ink: #1f1a17;
-  --accent-text: #ff8a5c;
-  --accent-soft: #47291d;
-  --accent-2: #ffb020;
-  --ok: #6fdc9f;
-  --hero-a: #ff5a1f;
-  --hero-b: #ffb020;
-  --hero-ink: #1f1a17;
-  --hero-btn-bg: #1f1a17;
-  --hero-btn-ink: #fff4e6;
-  --pre-bg: #15100d;
-  --pre-ink: #fff4e6;
-  --hero-underline: #fff4e6;
-  --shadow: rgba(0, 0, 0, 0.6);
-  color-scheme: dark;
-}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

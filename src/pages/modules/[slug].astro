@@ -1,54 +1,89 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Visual from '../../components/Visual.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
 import { modules } from '../../data/modules.js';
 import { capabilities } from '../../data/capabilities.js';
+import { iconFor, visualFor, splitStatus } from '../../data/icons.js';
 
 export function getStaticPaths() {
   return modules.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 }
 const { m } = Astro.props;
 const cap = capabilities.find((c) => c.moduleSlug === m.slug || (m.slug === 'enterprise-resource-planning' && c.slug === 'procurement-and-enterprise-planning'));
+const st = splitStatus(m.status);
+const partial = !/^(Implemented|Built)/.test(st.label);
 ---
 
 <Base title={m.name} description={`${m.name} in Ledgine: ${m.line}`}>
   <div class="page-head">
-    <div class="wrap">
-      <p class="crumbs"><a href="/">Ledgine</a> / modules / {m.slug}</p>
-      <span class="glyph" aria-hidden="true">{m.glyph}</span>
-      <h1>{m.name}</h1>
-      <p class="lede">{m.summary}</p>
+    <div class="wrap ph-grid">
+      <div>
+        <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Modules', href: '/modules' }, { label: m.name }]} />
+        <span class="tile tile-lg ph-icon"><Icon name={iconFor(m.slug)} size={30} /></span>
+        <h1>{m.name}</h1>
+        <p class="lede">{m.summary}</p>
+      </div>
+      <Visual kind={visualFor(m.slug)} />
     </div>
   </div>
 
   <section class="s">
-    <div class="wrap two" style="align-items:start">
-      <div>
-        <h2>What it does</h2>
-        <ul class="ticks" style="margin-top:18px">
-          {m.does.map((d) => <li>{d}</li>)}
-        </ul>
+    <div class="wrap">
+      <div class="s-head">
+        <span class="eyebrow">What it does</span>
+        <h2>The everyday work, kept on one record.</h2>
       </div>
-      <div class="card">
-        <h3>Connected by design</h3>
-        <p style="margin-top:8px">{m.connects}</p>
-        <p style="margin:22px 0 8px"><span class="status">Status</span></p>
-        <p>{m.status}</p>
-        {cap && <p style="margin-top:18px"><a href={`/capabilities/${cap.slug}`}>Full capability list</a></p>}
+      <div class="grid g2">
+        {m.does.map((d) => (
+          <div class="card card-sm">
+            <span class="tile tile-soft"><Icon name="check" size={20} /></span>
+            <p>{d}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="s alt">
+    <div class="wrap two" style="align-items:stretch">
+      <div class="card" style="padding:clamp(24px,3.5vw,38px)">
+        <span class="eyebrow">Connected by design</span>
+        <h3 style="font-size:1.4rem">One record, seen from every module.</h3>
+        <p style="margin-top:12px">{m.connects}</p>
+        <div class="chain" aria-label="Modules that share this record">
+          {modules.map((x) => x.slug === m.slug
+            ? <span class="here" aria-current="true"><Icon name={iconFor(x.slug)} size={18} />{x.name}</span>
+            : <a href={`/modules/${x.slug}`}><Icon name={iconFor(x.slug)} size={18} />{x.name}</a>)}
+        </div>
+      </div>
+      <div class="card" style="padding:clamp(24px,3.5vw,38px)">
+        <span class="eyebrow">Where it stands</span>
+        <div class:list={['state', partial && 'partial']}>{st.label}</div>
+        <p>{st.rest}</p>
+        {cap && <a class="more" href={`/capabilities/${cap.slug}`}>Full capability list <Icon name="arrow" size={16} /></a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
     <div class="wrap">
-      <h2 style="margin-bottom:28px">The other modules</h2>
+      <div class="s-head"><h2>The other modules</h2></div>
       <div class="grid g3">
         {modules.filter((x) => x.slug !== m.slug).map((x) => (
-          <a class="card" href={`/modules/${x.slug}`}>
-            <h3>{x.name}</h3>
-            <p>{x.line}</p>
+          <a class="card card-sm" href={`/modules/${x.slug}`}>
+            <span class="tile"><Icon name={iconFor(x.slug)} size={20} /></span>
+            <div>
+              <h3>{x.name}</h3>
+              <p>{x.line}</p>
+            </div>
           </a>
         ))}
       </div>
     </div>
   </section>
+
+  <Cta title="Follow the build, or help shape it." text="Ledgine is in early development and open source. Read the architecture, watch the repositories, say what you need." />
 </Base>

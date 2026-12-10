@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { iconFor } from '../../data/icons.js';
 import { capabilities, counts, asOf } from '../../data/capabilities.js';
 ---
 
 <Base title="Capabilities" description="What Ledgine does today across asset management, configuration management, procurement, service desk and the programming interface, with what is still on the roadmap marked plainly.">
   <div class="page-head">
     <div class="wrap">
-      <span class="eyebrow">Capabilities</span>
+      <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Capabilities' }]} />
       <h1>What it does today, and what it does not yet.</h1>
       <p class="lede">
         Ledgine is in early development. Each page lists capabilities against the public feature sets of established tools, and marks every one as available, partial or roadmap. Status as of {asOf}.
@@ -20,7 +23,7 @@ import { capabilities, counts, asOf } from '../../data/capabilities.js';
         const n = counts(c);
         return (
           <a class="card" href={`/capabilities/${c.slug}`}>
-            <span class="glyph" aria-hidden="true">{c.glyph}</span>
+            <span class="tile"><Icon name={iconFor(c.slug)} size={24} /></span>
             <h3>{c.name}</h3>
             <p>{c.line}</p>
             <div class="tally">
