@@ -1,21 +1,29 @@
-/* Design tokens. Palette A: warm energetic, coral and orange over deep navy.
-   Every colour on the site comes from these variables, so retuning for the logo means editing this file only. */
+/* Design tokens, palette A: warm coral and amber on espresso and cream, no blue.
+   Every colour on the site comes from these variables, so retuning for the logo means editing this file only.
+   Text pairs are checked for the AA contrast ratio (4.5 to 1) in light and dark. */
 :root {
-  --paper: #fffaf5;
-  --paper-2: #fff0e3;
+  --paper: #fffaf3;
+  --paper-2: #ffeedd;
+  --band: #ffe0c7;
   --card: #ffffff;
-  --ink: #14213d;
-  --ink-2: #44506b;
-  --rule: #f0d9c6;
-  --accent: #c2380f;
-  --accent-ink: #ffffff;
-  --accent-soft: #fff1e8;
-  --accent-2: #ff7a45;
+  --ink: #1f1a17;
+  --ink-2: #5a4d44;
+  --rule: #f0d8bf;
+  --accent: #ff5a1f;
+  --accent-ink: #1f1a17;
+  --accent-text: #b9370a;
+  --accent-soft: #ffe6d6;
+  --accent-2: #ffb020;
   --ok: #1f6b45;
-  --glow-1: #ffc9a8;
-  --glow-2: #ffe2b8;
-  --pre-bg: #14213d;
-  --pre-ink: #fff0e3;
+  --hero-a: #ff5a1f;
+  --hero-b: #ffb020;
+  --hero-ink: #1f1a17;
+  --hero-btn-bg: #1f1a17;
+  --hero-btn-ink: #fff4e6;
+  --pre-bg: #2a211c;
+  --pre-ink: #fff4e6;
+  --hero-underline: #fff4e6;
+  --shadow: rgba(31, 26, 23, 0.35);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -23,39 +31,53 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0b1530;
-    --paper-2: #101d3d;
-    --card: #14244a;
-    --ink: #fff4ea;
-    --ink-2: #b7c0d9;
-    --rule: #27386a;
-    --accent: #ff8a5c;
-    --accent-ink: #1a0a02;
-    --accent-soft: #3a2433;
-    --accent-2: #ff6b3d;
+    --paper: #1f1a17;
+    --paper-2: #2a211c;
+    --band: #3a2316;
+    --card: #33281f;
+    --ink: #fff4e6;
+    --ink-2: #cbb9aa;
+    --rule: #4d3d33;
+    --accent: #ff6a3d;
+    --accent-ink: #1f1a17;
+    --accent-text: #ff8a5c;
+    --accent-soft: #47291d;
+    --accent-2: #ffb020;
     --ok: #6fdc9f;
-    --glow-1: #5a2a2f;
-    --glow-2: #1d2f66;
-    --pre-bg: #070e22;
-    --pre-ink: #fff0e3;
+    --hero-a: #ff5a1f;
+    --hero-b: #ffb020;
+    --hero-ink: #1f1a17;
+    --hero-btn-bg: #1f1a17;
+    --hero-btn-ink: #fff4e6;
+    --pre-bg: #15100d;
+    --pre-ink: #fff4e6;
+    --hero-underline: #fff4e6;
+    --shadow: rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --paper: #0b1530;
-  --paper-2: #101d3d;
-  --card: #14244a;
-  --ink: #fff4ea;
-  --ink-2: #b7c0d9;
-  --rule: #27386a;
-  --accent: #ff8a5c;
-  --accent-ink: #1a0a02;
-  --accent-soft: #3a2433;
-  --accent-2: #ff6b3d;
+  --paper: #1f1a17;
+  --paper-2: #2a211c;
+  --band: #3a2316;
+  --card: #33281f;
+  --ink: #fff4e6;
+  --ink-2: #cbb9aa;
+  --rule: #4d3d33;
+  --accent: #ff6a3d;
+  --accent-ink: #1f1a17;
+  --accent-text: #ff8a5c;
+  --accent-soft: #47291d;
+  --accent-2: #ffb020;
   --ok: #6fdc9f;
-  --glow-1: #5a2a2f;
-  --glow-2: #1d2f66;
-  --pre-bg: #070e22;
-  --pre-ink: #fff0e3;
+  --hero-a: #ff5a1f;
+  --hero-b: #ffb020;
+  --hero-ink: #1f1a17;
+  --hero-btn-bg: #1f1a17;
+  --hero-btn-ink: #fff4e6;
+  --pre-bg: #15100d;
+  --pre-ink: #fff4e6;
+  --hero-underline: #fff4e6;
+  --shadow: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
