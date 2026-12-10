@@ -29,11 +29,11 @@ export const modules = [
       'Budgets and commitments visible at the point of request',
     ],
     connects: 'Receipts create inventory and assets with their purchase, warranty and cost already attached.',
-    status: 'Built: suppliers, requisitions, orders, receipts, invoices and a three-way match report. Budget control, RFQ and supplier scorecards are on the roadmap.',
+    status: 'Built: suppliers, requisitions, orders, receipts, invoices and a three-way match report. Budget control, requests for quotation and supplier scorecards are on the roadmap.',
   },
   {
     slug: 'assets',
-    name: 'Assets (ITAM)',
+    name: 'Asset management',
     glyph: 'A',
     line: 'Every device, licence and contract from purchase to retirement.',
     summary:
@@ -49,8 +49,8 @@ export const modules = [
     status: 'Implemented: devices, assignment, lifecycle, licences and seats, audits with due queues, and relationships. Depreciation and kits are on the roadmap.',
   },
   {
-    slug: 'cmdb',
-    name: 'CMDB',
+    slug: 'configuration-management',
+    name: 'Configuration management database',
     glyph: 'C',
     line: 'Infrastructure and its dependencies, traceable end to end.',
     summary:
@@ -60,10 +60,10 @@ export const modules = [
       'Named ports and cable connections, so a path is traceable from wall jack to switch',
       'Hosts, guests and services, with ownership, backup and monitoring context',
       'Dependency views that show what is affected before a change goes ahead',
-      'Sensitive topology protected across maps, search, exports and the API',
+      'Sensitive topology protected across maps, search, exports and the programming interface',
     ],
     connects: 'Change control reads the dependency graph; tickets point at the configuration items they concern.',
-    status: 'Implemented: locations, racks, cables, relationships and event history, plus VRFs and IP prefixes. IP addresses, VLANs, power and circuits are on the roadmap.',
+    status: 'Implemented: locations, racks, cables, relationships and event history, plus virtual routing and forwarding domains and address prefixes. Network addresses, virtual local area networks, power and circuits are on the roadmap.',
   },
   {
     slug: 'tickets',
@@ -79,15 +79,15 @@ export const modules = [
       'Two-way integration with an existing service desk during migration',
     ],
     connects: 'Fulfilling a request can check out an asset, draw stock, or raise a purchase, in one traceable chain.',
-    status: 'Foundation built: change records, and service requests with priorities and response targets, through the API. Catalogue, breach handling and incident lineage are on the roadmap.',
+    status: 'Foundation built: change records, and service requests with priorities and response targets, through the programming interface. Catalogue, breach handling and incident lineage are on the roadmap.',
   },
   {
-    slug: 'erp',
-    name: 'ERP',
+    slug: 'enterprise-resource-planning',
+    name: 'Enterprise resource planning',
     glyph: 'E',
     line: 'The commercial record behind what you hold and run.',
     summary:
-      'Parties, contracts, budgets and commercial records that share identity with the operational records they relate to. Ledgine grows toward ERP from the operations side, so cost and commitment are never a separate copy.',
+      'Parties, contracts, budgets and commercial records that share identity with the operational records they relate to. Ledgine grows toward enterprise resource planning from the operations side, so cost and commitment are never a separate copy.',
     does: [
       'Parties, suppliers and agreements as first-class records',
       'Budgets, commitments and cost allocation by department',
@@ -95,6 +95,6 @@ export const modules = [
       'Export and integration with the finance system you already trust',
     ],
     connects: 'The same purchase that created the stock and the asset carries the commercial record.',
-    status: 'Contracts and financial records are specified and partly built. Wider ERP is planned.',
+    status: 'Contracts and financial records are specified and partly built. Wider enterprise resource planning is planned.',
   },
 ];

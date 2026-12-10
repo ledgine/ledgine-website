@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return modules.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 }
 const { m } = Astro.props;
-const cap = capabilities.find((c) => c.moduleSlug === m.slug || (m.slug === 'erp' && c.slug === 'procurement-erp'));
+const cap = capabilities.find((c) => c.moduleSlug === m.slug || (m.slug === 'enterprise-resource-planning' && c.slug === 'procurement-and-enterprise-planning'));
 ---
 
 <Base title={m.name} description={`${m.name} in Ledgine: ${m.line}`}>
