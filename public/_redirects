@@ -1,0 +1,6 @@
+/capabilities/itam /capabilities/asset-management 301
+/capabilities/cmdb /capabilities/configuration-management 301
+/capabilities/procurement-erp /capabilities/procurement-and-enterprise-planning 301
+/capabilities/api /capabilities/programming-interface 301
+/modules/cmdb /modules/configuration-management 301
+/modules/erp /modules/enterprise-resource-planning 301

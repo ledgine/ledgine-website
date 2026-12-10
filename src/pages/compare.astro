@@ -3,32 +3,32 @@ import Base from '../layouts/Base.astro';
 import { asOf } from '../data/capabilities.js';
 
 const overview = [
-  ['Primary focus', 'IT asset management: tracking, assignment, checkout, licences, accessories, consumables, audits.', 'Network source of truth: IPAM, DCIM, racks, devices, cabling.', 'Open-source ERP: accounting, stock, buying, selling, manufacturing, HR, projects.', 'Shared ledger and orchestration across inventory, assets, CMDB, procurement, tickets and ERP.'],
+  ['Primary focus', 'Asset management: tracking, assignment, checkout, licences, accessories, consumables, audits.', 'Network source of truth: internet address management, data centre infrastructure management, racks, devices, cabling.', 'Open-source enterprise resource planning: accounting, stock, buying, selling, manufacturing, human resources, projects.', 'Shared ledger and orchestration across inventory, assets, configuration management, procurement, tickets and enterprise resource planning.'],
   ['Change history', 'Activity log per record.', 'Change log per object.', 'Version and audit trail per document.', 'Event ledger written in the same transaction as every change; reads as of an earlier moment.'],
-  ['Integration model', 'REST API.', 'REST and GraphQL API, webhooks.', 'REST API, hooks.', 'Public API; adapters with explicit field authority; MCP server and CLI.'],
-  ['Licence', 'AGPL-3.0.', 'Apache-2.0.', 'GPL-3.0.', 'AGPL-3.0, commercial licence available.'],
+  ['Integration model', 'Web programming interface.', 'Web and GraphQL programming interfaces, webhooks.', 'Web programming interface, hooks.', 'Public programming interface; adapters with explicit field authority; an assistant connector and a command-line tool.'],
+  ['Licence', 'GNU Affero General Public License, version 3.', 'Apache License, version 2.0.', 'GNU General Public License, version 3.', 'GNU Affero General Public License, version 3; commercial licence available.'],
   ['Maturity', 'Widely deployed, long track record.', 'Widely deployed, long track record.', 'Widely deployed, long track record.', 'Early development.'],
 ];
 
 // Ledgine column carries a status that matches the capability pages.
 const areas = [
-  ['Asset checkout, custody history, audits', 'Core strength.', 'Not its focus.', 'An assets module exists.', ['available', 'Checkout and checkin with immutable history; audit records with intervals and a due queue.'], 'itam'],
-  ['Licences and seats', 'Core strength.', 'Not its focus.', 'Not its focus.', ['available', 'Licences, seats and seat history under contracts.'], 'itam'],
-  ['Depreciation', 'Supported.', 'Not its focus.', 'Supported in its assets module.', ['roadmap', 'Not built.'], 'itam'],
-  ['Predefined kits', 'Supported.', 'Not its focus.', 'Not its focus.', ['roadmap', 'Not built.'], 'itam'],
-  ['Import from an existing system', 'Import and export tooling.', 'Bulk import.', 'Data import tooling.', ['available', 'A migration importer for Snipe-IT exports with a dry-run plan.'], 'itam'],
-  ['Locations, racks and cabling', 'Locations only.', 'Core strength, with a deep model.', 'Not its focus.', ['partial', 'Location tree, racks with placements, cables and a bounded trace.'], 'cmdb'],
-  ['IP address management', 'Not its focus.', 'Core strength: prefixes, addresses, ranges, VLANs, VRFs.', 'Not its focus.', ['partial', 'VRFs and prefixes only. Addresses, ranges and VLANs are on the roadmap.'], 'cmdb'],
-  ['Power, circuits, virtualization', 'Not its focus.', 'Core strength.', 'Not its focus.', ['roadmap', 'Not built.'], 'cmdb'],
-  ['Dependency graph between things and services', 'Not its focus.', 'Cable and path graphs.', 'Not its focus.', ['available', 'Typed relations, reviewed proposals and a bounded dependency graph.'], 'cmdb'],
-  ['Requisition, order, receipt, invoice', 'Not its focus.', 'Not its focus.', 'Core strength.', ['available', 'The full chain, with a read-only three-way match report.'], 'procurement-erp'],
-  ['RFQ, supplier scorecard', 'Not its focus.', 'Not its focus.', 'Supported.', ['roadmap', 'Not built.'], 'procurement-erp'],
-  ['Stock, reorder, warehouses, valuation', 'Consumables and accessories.', 'Not its focus.', 'Core strength.', ['partial', 'Counted stock and reorder with on-order awareness. Lots, reservations and valuation are on the roadmap.'], 'procurement-erp'],
-  ['Contracts and renewals', 'Licence and maintenance records.', 'Not its focus.', 'Supported.', ['available', 'Contract register with terms, files and renewal reminders; a renewal pipeline is on the roadmap.'], 'procurement-erp'],
-  ['General ledger, payroll, manufacturing, HR', 'Not its focus.', 'Not its focus.', 'Core strength.', ['roadmap', 'Not planned today. Ledgine is designed to exchange records with a finance system.'], 'procurement-erp'],
-  ['Service requests and SLAs', 'Not its focus.', 'Not its focus.', 'A support module exists.', ['partial', 'A foundation: requests, priorities and response targets. Catalogue and breach handling are on the roadmap.'], 'service-desk'],
+  ['Asset checkout, custody history, audits', 'Core strength.', 'Not its focus.', 'An assets module exists.', ['available', 'Checkout and checkin with immutable history; audit records with intervals and a due queue.'], 'asset-management'],
+  ['Licences and seats', 'Core strength.', 'Not its focus.', 'Not its focus.', ['available', 'Licences, seats and seat history under contracts.'], 'asset-management'],
+  ['Depreciation', 'Supported.', 'Not its focus.', 'Supported in its assets module.', ['roadmap', 'Not built.'], 'asset-management'],
+  ['Predefined kits', 'Supported.', 'Not its focus.', 'Not its focus.', ['roadmap', 'Not built.'], 'asset-management'],
+  ['Import from an existing system', 'Import and export tooling.', 'Bulk import.', 'Data import tooling.', ['available', 'A migration importer for Snipe-IT exports with a dry-run plan.'], 'asset-management'],
+  ['Locations, racks and cabling', 'Locations only.', 'Core strength, with a deep model.', 'Not its focus.', ['partial', 'Location tree, racks with placements, cables and a bounded trace.'], 'configuration-management'],
+  ['Network address management', 'Not its focus.', 'Core strength: prefixes, addresses, ranges, virtual local area networks, virtual routing and forwarding.', 'Not its focus.', ['partial', 'Routing domains and prefixes only. Addresses, ranges and virtual local area networks are on the roadmap.'], 'configuration-management'],
+  ['Power, circuits, virtualization', 'Not its focus.', 'Core strength.', 'Not its focus.', ['roadmap', 'Not built.'], 'configuration-management'],
+  ['Dependency graph between things and services', 'Not its focus.', 'Cable and path graphs.', 'Not its focus.', ['available', 'Typed relations, reviewed proposals and a bounded dependency graph.'], 'configuration-management'],
+  ['Requisition, order, receipt, invoice', 'Not its focus.', 'Not its focus.', 'Core strength.', ['available', 'The full chain, with a read-only three-way match report.'], 'procurement-and-enterprise-planning'],
+  ['Requests for quotation, supplier scorecard', 'Not its focus.', 'Not its focus.', 'Supported.', ['roadmap', 'Not built.'], 'procurement-and-enterprise-planning'],
+  ['Stock, reorder, warehouses, valuation', 'Consumables and accessories.', 'Not its focus.', 'Core strength.', ['partial', 'Counted stock and reorder with on-order awareness. Lots, reservations and valuation are on the roadmap.'], 'procurement-and-enterprise-planning'],
+  ['Contracts and renewals', 'Licence and maintenance records.', 'Not its focus.', 'Supported.', ['available', 'Contract register with terms, files and renewal reminders; a renewal pipeline is on the roadmap.'], 'procurement-and-enterprise-planning'],
+  ['General ledger, payroll, manufacturing, human resources', 'Not its focus.', 'Not its focus.', 'Core strength.', ['roadmap', 'Not planned today. Ledgine is designed to exchange records with a finance system.'], 'procurement-and-enterprise-planning'],
+  ['Service requests and service level agreements', 'Not its focus.', 'Not its focus.', 'A support module exists.', ['partial', 'A foundation: requests, priorities and response targets. Catalogue and breach handling are on the roadmap.'], 'service-desk'],
   ['Change records with approval and rollback', 'Not its focus.', 'Change log per object.', 'Document workflows.', ['available', 'Plan, approve, apply, verify and roll back, recorded as events.'], 'service-desk'],
-  ['API, CLI, MCP server for agents', 'REST API.', 'REST and GraphQL APIs.', 'REST API.', ['partial', 'Full REST API. The CLI and MCP server are read-focused today.'], 'api'],
+  ['Programming interface, command-line tool, assistant connector', 'Web programming interface.', 'Web and GraphQL programming interfaces.', 'Web programming interface.', ['partial', 'A full web programming interface. The command-line tool and the assistant connector are read-focused today.'], 'programming-interface'],
 ];
 const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' };
 ---
@@ -98,11 +98,11 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
         </div>
         <div class="card">
           <h3>NetBox</h3>
-          <p>Choose it for network documentation: addressing, VLANs, circuits, power and a deep device model. Ledgine's network model is far shallower, and the two can be used side by side.</p>
+          <p>Choose it for network documentation: addressing, virtual local area networks, circuits, power and a deep device model. Ledgine's network model is far shallower, and the two can be used side by side.</p>
         </div>
         <div class="card">
           <h3>ERPNext</h3>
-          <p>Choose it if you need full accounting, manufacturing or HR. Ledgine covers the purchasing and contract record behind IT and infrastructure, not the whole business.</p>
+          <p>Choose it if you need full accounting, manufacturing or human resources. Ledgine covers the purchasing and contract record behind information technology and infrastructure, not the whole business.</p>
         </div>
       </div>
     </div>
@@ -111,7 +111,7 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
   <section class="s alt">
     <div class="wrap prose">
       <h2>Complementary, usually</h2>
-      <p>Where they overlap, the relationship is usually complementary. Teams that already run one of them can keep it: Ledgine is designed to read from it, reconcile against it and keep source identities, and an importer for Snipe-IT exports exists in the API repository.</p>
+      <p>Where they overlap, the relationship is usually complementary. Teams that already run one of them can keep it: Ledgine is designed to read from it, reconcile against it and keep source identities, and an importer for Snipe-IT exports exists in the repository for the programming interface.</p>
       <p>Where a team wants one shared record across asset, network, purchasing and service work, Ledgine aims to cover that ground itself over time.</p>
       <p><a class="btn" href="https://github.com/ledgine">Follow Ledgine on GitHub</a></p>
       <p class="small muted">All product names belong to their respective owners. Ledgine is not affiliated with or endorsed by them.</p>

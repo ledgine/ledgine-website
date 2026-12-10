@@ -10,7 +10,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Ledgine is the open-source inter-systems orchestration platform for inventory, procurement, assets, CMDB, tickets and ERP. Ledger plus engine, pronounced "legend".',
+  description = 'Inventory, procurement, assets management, configuration management database, and enterprise resource plan. Ledgine is the open-source platform that orchestrates the systems you already run. Ledger plus engine, pronounced "legend".',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -81,7 +81,8 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
       <div class="wrap foot-in">
         <div>
           <p class="foot-brand">Ledgine</p>
-          <p class="muted small">Ledger plus engine, pronounced "legend". Everything you have, connected.</p>
+          <p class="muted small">Inventory, procurement, assets management, configuration management database, and enterprise resource plan.</p>
+          <p class="muted small">Ledger plus engine, pronounced "legend".</p>
         </div>
         <div>
           <p class="foot-h">Modules</p>
@@ -106,7 +107,7 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
           </ul>
         </div>
       </div>
-      <div class="wrap small muted foot-legal">Ledgine is in early development. Licensed under AGPL-3.0, with a commercial licence available.</div>
+      <div class="wrap small muted foot-legal">Ledgine is in early development. Licensed under the GNU Affero General Public License, version 3, with a commercial licence available.</div>
     </footer>
 
     <script is:inline>
