@@ -5,16 +5,42 @@ import Visual from '../../components/Visual.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Cta from '../../components/Cta.astro';
 import { modules } from '../../data/modules.js';
-import { capabilities } from '../../data/capabilities.js';
+import { capabilities, counts } from '../../data/capabilities.js';
 import { iconFor, visualFor, splitStatus } from '../../data/icons.js';
 
 export function getStaticPaths() {
   return modules.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 }
 const { m } = Astro.props;
-const cap = capabilities.find((c) => c.moduleSlug === m.slug || (m.slug === 'enterprise-resource-planning' && c.slug === 'procurement-and-enterprise-planning'));
+// Inventory has no capability page of its own, so it reads the stock groups of the pages that cover it.
+const stockGroups = m.slug === 'inventory'
+  ? capabilities.flatMap((c) => c.groups.filter((g) => /stock/i.test(g.heading)))
+  : [];
+const own = capabilities.find((c) => c.moduleSlug === m.slug || (m.slug === 'enterprise-resource-planning' && c.slug === 'procurement-and-enterprise-planning'));
+const cap = own ?? (stockGroups.length ? { slug: 'asset-management', groups: stockGroups } : undefined);
 const st = splitStatus(m.status);
 const partial = !/^(Implemented|Built)/.test(st.label);
+const rows = cap ? cap.groups.flatMap((g) => g.rows) : [];
+const tot = Math.max(rows.length, 1);
+const by = (k) => rows.filter((r) => r[1] === k);
+// Without a capability page, read the stages from the module's own status sentences.
+const words = (t) => t.replace(/\.$/, '').split(/,\s*|\s+and\s+/).filter(Boolean).map((w) => [w.charAt(0).toUpperCase() + w.slice(1)]);
+const fromText = () => {
+  const out = [];
+  const sentences = m.status.split(/\.\s+/);
+  const first = sentences[0].replace(/^[^:]+:\s*/, '');
+  out.push({ key: partial ? 'partial' : 'available', label: partial ? 'Partly built' : 'Implemented', items: words(first), plain: true });
+  const road = /(.*?)\s+(?:are|is) on the roadmap\.?$/.exec(m.status);
+  if (road) out.push({ key: 'roadmap', label: 'Planned', items: words(road[1].split(/\.\s+/).pop()), plain: true });
+  return out;
+};
+const stages = cap
+  ? [
+      { key: 'available', label: 'Implemented', items: by('available') },
+      { key: 'partial', label: 'Partly built', items: by('partial') },
+      { key: 'roadmap', label: 'Planned', items: by('roadmap') },
+    ].filter((x) => x.items.length)
+  : fromText();
 ---
 
 <Base title={m.name} description={`${m.name} in Ledgine: ${m.line}`}>
@@ -48,7 +74,7 @@ const partial = !/^(Implemented|Built)/.test(st.label);
   </section>
 
   <section class="s alt">
-    <div class="wrap two" style="align-items:stretch">
+    <div class="wrap two" style="align-items:start">
       <div class="card" style="padding:clamp(24px,3.5vw,38px)">
         <span class="eyebrow">Connected by design</span>
         <h3 style="font-size:1.4rem">One record, seen from every module.</h3>
@@ -63,6 +89,21 @@ const partial = !/^(Implemented|Built)/.test(st.label);
         <span class="eyebrow">Where it stands</span>
         <div class:list={['state', partial && 'partial']}>{st.label}</div>
         <p>{st.rest}</p>
+        {stages.length > 0 && !(stages[0].plain && stages.length === 1) && (
+          <>
+            <div class="stack" role="img" aria-label={`${stages.map((x) => `${x.items.length} ${x.label.toLowerCase()}`).join(', ')}`}>
+              {stages.map((x) => <span class={`seg ${x.key}`} style={`flex:${x.items.length}`}></span>)}
+            </div>
+            <ol class="stages">
+              {stages.map((x) => (
+                <li class={x.key}>
+                  <span class="stage-h"><b>{x.label}</b><span>{x.plain ? x.items.length : `${x.items.length} of ${tot}`}</span></span>
+                  <span class="stage-t">{x.items.slice(0, 4).map((r) => r[0]).join(', ')}{x.items.length > 4 ? ` and ${x.items.length - 4} more` : ''}</span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
         {cap && <a class="more" href={`/capabilities/${cap.slug}`}>Full capability list <Icon name="arrow" size={16} /></a>}
       </div>
     </div>

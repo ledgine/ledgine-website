@@ -308,6 +308,20 @@ a.card:hover .more .icon { transform: translateX(3px); }
 .state::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
 .state.partial::before { background: var(--accent-2); box-shadow: 0 0 0 4px var(--accent-2-soft); }
 
+.stack { display: flex; gap: 3px; height: 10px; margin: 22px 0 18px; border-radius: 99px; overflow: hidden; }
+.seg { display: block; border-radius: 99px; background: var(--rule-strong); }
+.seg.available { background: var(--ok); }
+.seg.partial { background: var(--grad); }
+.stages { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 14px; }
+.stages li { position: relative; padding-left: 20px; }
+.stages li::before { content: ''; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+.stages li.partial::before { background: var(--accent-2); }
+.stages li.roadmap::before { background: transparent; border: 1.5px solid var(--ink-3); }
+.stage-h { display: flex; justify-content: space-between; gap: 12px; }
+.stage-h b { font-weight: 650; }
+.stage-h span { color: var(--ink-3); font-size: var(--t-sm); }
+.stage-t { display: block; color: var(--ink-2); font-size: var(--t-sm); line-height: 1.5; }
+
 /* code, tables */
 pre, code { font-family: var(--mono); }
 code { background: var(--paper-2); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
