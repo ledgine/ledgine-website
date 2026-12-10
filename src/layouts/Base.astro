@@ -1,0 +1,113 @@
+---
+import '../styles/site.css';
+import Wordmark from '../components/Wordmark.astro';
+import { modules } from '../data/modules.js';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Ledgine is the open-source inter-systems orchestration platform for inventory, procurement, assets, CMDB, tickets and ERP. Ledger plus engine, pronounced "legend".',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const nav = [
+  { href: '/modules/inventory', label: 'Modules', match: '/modules' },
+  { href: '/compare', label: 'Compare', match: '/compare' },
+  { href: '/developers', label: 'Developers', match: '/developers' },
+  { href: '/open-source', label: 'Open source', match: '/open-source' },
+];
+const fullTitle = path === '/' ? title : `${title} | Ledgine`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ledgine" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap bar-in">
+        <a class="brand" href="/" aria-label="Ledgine home"><Wordmark /></a>
+        <nav aria-label="Primary" class="nav">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.match) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <div class="bar-end">
+          <button id="theme" class="icon-btn" type="button" aria-label="Toggle light and dark mode">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M 21 13 A 9 9 0 1 1 11 3 A 7 7 0 0 0 21 13 Z"></path></svg>
+          </button>
+          <a class="btn btn-sm" href="https://github.com/ledgine">GitHub</a>
+        </div>
+      </div>
+    </header>
+    <nav aria-label="Primary (compact)" class="navm">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={path.startsWith(n.match) ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div>
+          <p class="foot-brand">Ledgine</p>
+          <p class="muted small">Ledger plus engine, pronounced "legend". Everything you have, connected.</p>
+        </div>
+        <div>
+          <p class="foot-h">Modules</p>
+          <ul>
+            {modules.map((m) => <li><a href={`/modules/${m.slug}`}>{m.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="foot-h">Project</p>
+          <ul>
+            <li><a href="/compare">Compare</a></li>
+            <li><a href="/developers">Developers</a></li>
+            <li><a href="/open-source">Open source</a></li>
+            <li><a href="https://github.com/ledgine">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap small muted foot-legal">Ledgine is in early development. Licensed under AGPL-3.0, with a commercial licence available.</div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('theme').addEventListener('click', function () {
+        var r = document.documentElement;
+        var cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        r.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

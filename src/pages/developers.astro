@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+
+const repos = [
+  ['ledgine-api', 'The API: the source of truth for what you hold. Python, FastAPI and PostgreSQL.'],
+  ['ledgine-cli', 'Command-line client, thin over the API.'],
+  ['ledgine-mcp', 'MCP server so agents work through the same permissions as people.'],
+  ['ledgine-app-web', 'The web application.'],
+  ['ledgine-app-swift', 'Native Mac and iOS app.'],
+  ['ledgine-app-csharp', 'Native Windows app.'],
+  ['selfhosted-docker-ledgine', 'Docker Compose to self-host the whole stack.'],
+  ['terraform-aws-ledgine', 'Terraform module for AWS.'],
+  ['terraform-azurerm-ledgine', 'Terraform module for Azure.'],
+];
+---
+
+<Base title="Developers" description="The Ledgine API, CLI, MCP server and self-hosting options.">
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Developers</span>
+      <h1>One API. Every client is built on it.</h1>
+      <p class="lede">The web app, CLI, MCP server and native apps are thin clients of a single versioned API described by an OpenAPI contract. Anything they can do, you can do.</p>
+    </div>
+  </div>
+
+  <section class="s">
+    <div class="wrap grid g2">
+      <div class="card">
+        <h3>API</h3>
+        <p>A versioned REST API under <code>/api/v1</code> with an OpenAPI contract. Authentication uses any OIDC provider, and every call is checked against the caller's permissions.</p>
+      </div>
+      <div class="card">
+        <h3>CLI</h3>
+        <p>A command-line client for operators and automation, built on the same API and the same permissions.</p>
+      </div>
+      <div class="card">
+        <h3>MCP</h3>
+        <p>An MCP server lets AI agents read and propose changes. It is a client like any other: no extra access, every action in the ledger.</p>
+      </div>
+      <div class="card">
+        <h3>Self-hosting</h3>
+        <p>Run it with Docker Compose, or deploy to AWS or Azure with the Terraform modules. Your data stays where you put it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s alt">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Repositories</h2>
+        <p>Everything lives in the <a href="https://github.com/ledgine">ledgine</a> organisation on GitHub. Some repositories are still private while the first release takes shape; the public ones are listed first on the organisation page.</p>
+      </div>
+      <div class="grid g3">
+        {repos.map(([n, d]) => (
+          <a class="card" href={`https://github.com/ledgine/${n}`}>
+            <h3 style="font-family:var(--mono);font-size:16px">{n}</h3>
+            <p>{d}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap prose">
+      <h2>Stack</h2>
+      <p>Python 3.12, FastAPI, async SQLAlchemy and PostgreSQL with Alembic migrations. Clients are generated from the OpenAPI contract, so the contract is the product boundary.</p>
+    </div>
+  </section>
+</Base>
