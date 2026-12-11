@@ -4,37 +4,37 @@ import Crumbs from '../components/Crumbs.astro';
 ---
 
 <Base title="Open source" description="Ledgine is open source under the GNU Affero General Public License, version 3, with a commercial licence for organisations that need one.">
-  <div class="page-head">
+  <header class="page-head">
     <div class="wrap">
       <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Open source' }]} />
       <h1>Open by default. Yours to run.</h1>
       <p class="lede">Ledgine is developed in the open. You can read it, run it, and send changes back.</p>
     </div>
-  </div>
+  </header>
 
-  <section class="s">
-    <div class="wrap grid g2">
-      <div class="card">
-        <h3>GNU Affero General Public License</h3>
+  <section class="sect tight">
+    <div class="wrap rows">
+      <div class="rv">
+        <h2>GNU Affero General Public License</h2>
         <p>The code is licensed under the GNU Affero General Public License, version 3. Run it yourself, modify it, and if you offer a modified version as a network service, share your changes.</p>
       </div>
-      <div class="card">
-        <h3>Commercial licence</h3>
+      <div class="rv">
+        <h2>Commercial licence</h2>
         <p>For organisations whose policy does not allow code under that licence, or who want to embed or host Ledgine without source disclosure, a commercial licence is available.</p>
       </div>
     </div>
   </section>
 
-  <section class="s alt">
+  <section class="band f-amber">
     <div class="wrap prose">
-      <h2>Take part</h2>
-      <ul class="ticks">
+      <h2>Take part.</h2>
+      <ul class="dashes big">
         <li>Open an issue to describe a workflow Ledgine should handle, or a gap you hit in another tool</li>
         <li>Review the architecture and roadmap in the organisation repository and say where it is wrong</li>
         <li>Send a pull request: small, focused changes with tests are easiest to land</li>
         <li>Tell us what to import from: migration from existing asset systems is a first-class goal</li>
       </ul>
-      <p><a class="btn" href="https://github.com/ledgine">Go to GitHub</a></p>
+      <p><a class="btn btn-ink" href="https://github.com/ledgine">Go to GitHub</a></p>
       <p class="small muted">Ledgine is in early development. Some repositories become public with the first release.</p>
     </div>
   </section>

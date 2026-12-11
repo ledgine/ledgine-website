@@ -1,32 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Cta from '../../components/Cta.astro';
+import IndexList from '../../components/IndexList.astro';
 import { modules } from '../../data/modules.js';
-import { iconFor, splitStatus } from '../../data/icons.js';
+import { splitStatus } from '../../data/icons.js';
+
+const items = modules.map((m) => ({ href: `/modules/${m.slug}`, name: m.name, line: m.line, meta: splitStatus(m.status).label }));
 ---
 
 <Base title="Modules" description="The six Ledgine modules: inventory, procurement, asset management, configuration management, tickets and enterprise resource planning, all on one shared record.">
-  <div class="page-head">
+  <header class="page-head">
     <div class="wrap">
       <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Modules' }]} />
       <h1>Six modules on one shared record.</h1>
       <p class="lede">Modules share identity, history and permissions, so there is nothing to reconcile between them. Each page says plainly what is implemented and what is still planned.</p>
     </div>
-  </div>
-  <section class="s">
-    <div class="wrap grid g3">
-      {modules.map((m) => (
-        <a class="card" href={`/modules/${m.slug}`}>
-          <span class="tile"><Icon name={iconFor(m.slug)} size={24} /></span>
-          <h3>{m.name}</h3>
-          <p>{m.line}</p>
-          <p class="small muted" style="margin-top:12px">{splitStatus(m.status).label}</p>
-          <span class="more">Explore {m.name} <Icon name="arrow" size={16} /></span>
-        </a>
-      ))}
-    </div>
+  </header>
+  <section class="sect tight">
+    <div class="wrap"><IndexList items={items} /></div>
   </section>
   <Cta title="Follow the build, or help shape it." text="Ledgine is in early development and open source. Read the architecture, watch the repositories, say what you need." />
 </Base>

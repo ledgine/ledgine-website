@@ -1,5 +1,7 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import Wordmark from '../components/Wordmark.astro';
@@ -13,7 +15,7 @@ interface Props {
 }
 const {
   title,
-  description = 'Inventory, procurement, assets management, configuration management database, and enterprise resource plan. Ledgine is the open-source platform that orchestrates the systems you already run. Ledger plus engine, pronounced "legend".',
+  description = 'Inventory, procurement, assets management, configuration management database, and enterprise resource plan. Ledgine is the open-source platform that orchestrates the systems you already run. Ledger plus engine, pronounced “legend”.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -22,7 +24,7 @@ const nav = [
   { href: '/capabilities', label: 'Capabilities', match: '/capabilities' },
   { href: '/compare', label: 'Compare', match: '/compare' },
   { href: '/developers', label: 'Developers', match: '/developers' },
-  { href: '/open-source', label: 'Open source', match: '/open-source' },
+  { href: '/open-source', label: 'Open Source', match: '/open-source' },
 ];
 const fullTitle = path === '/' ? title : `${title} | Ledgine`;
 ---
@@ -36,6 +38,8 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fff8ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17110e" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ledgine" />
     <meta property="og:title" content={fullTitle} />
@@ -45,6 +49,7 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var t = localStorage.getItem('theme');
           if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
@@ -64,10 +69,10 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
         </nav>
         <div class="bar-end">
           <button id="theme" class="icon-btn" type="button" aria-label="Toggle light and dark mode">
-            <Icon name="moon" size={18} class="ico-moon" />
-            <Icon name="sun" size={18} class="ico-sun" />
+            <Icon name="moon" size={20} class="ico-moon" />
+            <Icon name="sun" size={20} class="ico-sun" />
           </button>
-          <a class="btn btn-sm" href="https://github.com/ledgine"><Icon name="github" size={16} />GitHub</a>
+          <a class="bar-gh" href="https://github.com/ledgine">GitHub</a>
         </div>
       </div>
     </header>
@@ -86,7 +91,7 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
         <div>
           <p class="foot-brand"><Wordmark class="wm wm-foot" /></p>
           <p class="muted small">Inventory, procurement, assets management, configuration management database, and enterprise resource plan.</p>
-          <p class="muted small">Ledger plus engine, pronounced "legend".</p>
+          <p class="muted small">Ledger plus engine, pronounced “legend”.</p>
         </div>
         <div>
           <p class="foot-h">Modules</p>
@@ -107,7 +112,7 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
             <li><a href="/capabilities">Capabilities</a></li>
             <li><a href="/compare">Compare</a></li>
             <li><a href="/developers">Developers</a></li>
-            <li><a href="/open-source">Open source</a></li>
+            <li><a href="/open-source">Open Source</a></li>
             <li><a href="https://github.com/ledgine">GitHub</a></li>
           </ul>
         </div>
@@ -116,6 +121,19 @@ const fullTitle = path === '/' ? title : `${title} | Ledgine`;
     </footer>
 
     <script is:inline>
+      (function () {
+        var els = document.querySelectorAll('.rv');
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach(function (e) { e.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach(function (e) { io.observe(e); });
+      })();
       document.getElementById('theme').addEventListener('click', function () {
         var r = document.documentElement;
         var cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

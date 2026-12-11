@@ -2,15 +2,15 @@
 interface Props { title: string; text: string }
 const { title, text } = Astro.props;
 ---
-<section class="s">
-  <div class="wrap">
-    <div class="cta-panel">
-      <h2>{title}</h2>
+<section class="band f-coral closing">
+  <div class="wrap closing-in">
+    <h2 class="rv">{title}</h2>
+    <div class="closing-side rv" style="--d:120ms">
       <p>{text}</p>
-      <div class="row">
-        <a class="btn btn-dark" href="https://github.com/ledgine">Ledgine on GitHub</a>
-        <a class="btn btn-light" href="/compare">How it compares</a>
-      </div>
+      <p class="actions">
+        <a class="btn btn-ink" href="https://github.com/ledgine">Ledgine on GitHub</a>
+        <a class="textlink" href="/compare">How It Compares</a>
+      </p>
     </div>
   </div>
 </section>

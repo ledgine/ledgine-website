@@ -1,0 +1,20 @@
+---
+// A typographic index: a large name, one plain line and a status in words. No boxes, no icons.
+interface Item { href: string; name: string; line: string; meta?: string }
+interface Props { items: Item[]; class?: string }
+const { items, class: cls } = Astro.props;
+---
+<ul class:list={['index', cls]}>
+  {items.map((it, i) => (
+    <li class="rv" style={`--d:${Math.min(i, 6) * 60}ms`}>
+      <a href={it.href}>
+        <span class="ix-name">{it.name}</span>
+        <span class="ix-body">
+          <span class="ix-line">{it.line}</span>
+          {it.meta && <span class="ix-meta">{it.meta}</span>}
+        </span>
+        <span class="ix-go" aria-hidden="true">&rarr;</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -41,7 +41,7 @@ function annotate(text, done) {
 }
 
 const SKIP_TAGS = new Set(['title', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'nav', 'button', 'code', 'pre', 'script', 'style', 'svg', 'th', 'footer', 'header']);
-const SKIP_CLASS = /\b(eyebrow|btn|more|glyph|crumbs|pron|soon)\b/;
+const SKIP_CLASS = /\b(eyebrow|btn|more|glyph|crumbs|pron|soon|chain-links|ix-name|state-word|textlink|says|shot|tagline)\b/;
 
 function process(html) {
   html = html.replace(/(<meta (?:name="description"|property="og:description") content=")([^"]*)(")/g, (_, a, b, c) => a + annotate(b, new Set()) + c);

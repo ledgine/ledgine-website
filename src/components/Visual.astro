@@ -59,7 +59,6 @@ const labels = {
     {kind === 'record' && (
       <div class="rec">
         <div class="rec-head">
-          <span class="rec-icon"><Icon name="assets" size={22} /></span>
           <div><div class="rec-name">Laptop 0412</div><div class="rec-sub">Portable computer, 14 inch</div></div>
           <span class="tag ok">In use</span>
         </div>
@@ -112,7 +111,7 @@ const labels = {
           <rect x="200" y="139" width="140" height="52" rx="14" /><text x="270" y="170" text-anchor="middle">Switch 07</text>
         </g>
         <g class="glabel" text-anchor="middle">
-          <text x="165" y="104">mounted in</text><text x="385" y="104">carries</text>
+          <text x="150" y="124">mounted in</text><text x="402" y="124">carries</text>
           <text x="156" y="232">bought on</text><text x="392" y="232">covered by</text>
           <text x="296" y="98" text-anchor="start">change for</text><text x="296" y="238" text-anchor="start">owned by</text>
         </g>
@@ -134,7 +133,7 @@ const labels = {
         {[['Hardware', 62], ['Software licences', 41], ['Support contracts', 78], ['Cabling and parts', 24]].map(([n, v]) => (
           <div class="bar-row"><span>{n}</span><span class="meter"><span class="fill ok" style={`width:${v}%`}></span></span><b>{v}%</b></div>
         ))}
-        <div class="bud-note"><Icon name="history" size={16} /> Support contract renews in 38 days</div>
+        <div class="bud-note">Support contract renews in 38 days</div>
       </div>
     )}
   </div>
