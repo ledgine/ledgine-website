@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import HeroVisual from '../components/HeroVisual.astro';
 import Visual from '../components/Visual.astro';
 import Cta from '../components/Cta.astro';
+import IndexList from '../components/IndexList.astro';
 import { modules } from '../data/modules.js';
-import { iconFor } from '../data/icons.js';
+import { splitStatus } from '../data/icons.js';
 
 const entries = [
   { t: '09:14:02', who: 'sam.rivera', what: 'Checked out laptop 0412 to Priya Nair', rev: 'reversible' },
@@ -15,139 +15,127 @@ const entries = [
   { t: '10:02:19', who: 'import', what: 'Reconciled 312 assets; 6 conflicts held for review', rev: 'reversible' },
 ];
 const diffs = [
-  { icon: 'ledger', title: 'A ledger of every change', text: 'History is versioned, attributable and reversible, and it can rebuild current state.' },
-  { icon: 'plug', title: 'One engine, other systems', text: 'Integrations are adapters on the public programming interface, with stable identities and explicit authority over each field.' },
-  { icon: 'api', title: 'One programming interface, one contract', text: 'The command-line tool, an assistant connector using the Model Context Protocol, native Mac and Windows apps and the web app share one set of permissions and rules. No client has private server logic.' },
-  { icon: 'open', title: 'Open and self-hostable', text: 'Licensed under the GNU Affero General Public License, version 3, with a commercial licence for organizations that cannot use that licence. Run it with Docker Compose, or deploy to Azure or Amazon Web Services with the Terraform modules.' },
-  { icon: 'shield', title: 'Access you can inspect', text: 'Permissions are enforced in the programming interface, and anyone can ask who has access to a record and why.' },
-  { icon: 'scale', title: 'Early, and honest about it', text: 'Inventory, assets, stock, loans, relationships, event history, the programming interface and the web app are implemented. Procurement, contracts and a service-request foundation are built or partly built; the full service desk and wider enterprise resource planning are planned.' },
+  { title: 'A ledger of every change', text: 'History is versioned, attributable and reversible, and it can rebuild current state.' },
+  { title: 'One engine, other systems', text: 'Integrations are adapters on the public programming interface, with stable identities and explicit authority over each field.' },
+  { title: 'One programming interface, one contract', text: 'The command-line tool, an assistant connector using the Model Context Protocol, native Mac and Windows apps and the web app share one set of permissions and rules. No client has private server logic.' },
+  { title: 'Open and self-hostable', text: 'Licensed under the GNU Affero General Public License, version 3, with a commercial licence for organizations that cannot use that licence. Run it with Docker Compose, or deploy to Azure or Amazon Web Services with the Terraform modules.' },
+  { title: 'Access you can inspect', text: 'Permissions are enforced in the programming interface, and anyone can ask who has access to a record and why.' },
+  { title: 'Early, and honest about it', text: 'Inventory, assets, stock, loans, relationships, event history, the programming interface and the web app are implemented. Procurement, contracts and a service-request foundation are built or partly built; the full service desk and wider enterprise resource planning are planned.' },
 ];
+const items = modules.map((m) => ({ href: `/modules/${m.slug}`, name: m.name, line: m.line, meta: splitStatus(m.status).label }));
 ---
 
 <Base title="Ledgine: one ledger for what you hold, one engine for what you run" description="Inventory, procurement, assets management, configuration management database, and enterprise resource plan. Ledgine writes every change to a versioned, attributable, reversible ledger, and an engine orchestrates the systems you already run.">
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow tagline">Inventory, procurement, assets management, configuration management database, and enterprise resource plan</span>
-        <h1>One ledger for what you hold. <em class="grad-text">One engine for what you run.</em></h1>
-        <p class="lede">
+    <div class="wrap">
+      <h1 class="display">
+        <span class="ln" style="--i:0">One ledger for what you hold.</span>
+        <span class="ln em" style="--i:1">One engine for what you run.</span>
+      </h1>
+      <div class="hero-cols">
+        <p class="lede hero-lede">
           An operations platform for inventory, procurement, asset management, configuration management, service tickets and enterprise resource planning. Every record lives in one shared model, and an engine on top orchestrates the systems you already run, so a purchase can become stock, an asset, a contract and a ticket without anyone copying data between tools.
         </p>
-        <div class="row">
-          <a class="btn" href="https://github.com/ledgine">View on GitHub <Icon name="arrow" size={16} /></a>
-          <a class="btn btn-ghost" href="/capabilities">What it does today</a>
-          <a class="btn btn-ghost" href="/developers">For developers</a>
+        <p class="tagline">Inventory, procurement, assets management, configuration management database, and enterprise resource plan</p>
+      </div>
+      <p class="actions hero-actions">
+        <a class="btn" href="https://github.com/ledgine">View on GitHub <Icon name="arrow" size={18} /></a>
+        <a class="textlink" href="/capabilities">What It Does Today</a>
+        <a class="textlink" href="/developers">For Developers</a>
+      </p>
+    </div>
+    <div class="field f-amber hero-field">
+      <div class="wrap">
+        <Visual kind="stock" class="bleed-r hero-shot" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band f-ink ledger-band">
+    <div class="wrap">
+      <h2 class="rv">Every change is an entry. Every entry has an owner.</h2>
+      <div class="ledger-grid">
+        <div class="ledger-says">
+          <p class="lede rv">Each write commits the new state and an immutable event in the same transaction. History is versioned, attributable (who, when, why) and reversible, and it can rebuild current state.</p>
+          <dl class="says">
+            <div class="rv"><dt>Versioned.</dt><dd>Any record can be read as it stood at an earlier moment.</dd></div>
+            <div class="rv"><dt>Attributable.</dt><dd>People, integrations and the engine itself are named.</dd></div>
+            <div class="rv"><dt>Reversible.</dt><dd>A change is undone by a new entry, never by erasing history.</dd></div>
+          </dl>
         </div>
-        <p class="pron"><b>Ledgine</b> · ledger + engine · pronounced <b>"legend"</b> (LEJ-ənd)</p>
-      </div>
-      <HeroVisual />
-    </div>
-  </section>
-
-  <section class="s">
-    <div class="wrap feature">
-      <div>
-        <span class="eyebrow">The ledger</span>
-        <h2>Every change is an entry. Every entry has an owner.</h2>
-        <p class="lede">
-          Each write commits the new state and an immutable event in the same transaction. History is versioned, attributable (who, when, why) and reversible, and it can rebuild current state.
-        </p>
-        <ul class="checks">
-          <li><Icon name="history" size={20} /><span><b>Versioned.</b> Any record can be read as it stood at an earlier moment.</span></li>
-          <li><Icon name="user" size={20} /><span><b>Attributable.</b> People, integrations and the engine itself are named.</span></li>
-          <li><Icon name="undo" size={20} /><span><b>Reversible.</b> A change is undone by a new entry, never by erasing history.</span></li>
-        </ul>
-      </div>
-      <div class="ledger" role="img" aria-label="Example ledger entries with synthetic data">
-        <div class="ledger-h"><span>Ledger, today</span><span>Sample data</span></div>
-        <ol>
-          {entries.map((e) => (
-            <li><span class="t">{e.t}</span><span class="what"><span class="who">{e.who}</span> {e.what}</span><span class={e.rev === 'recorded' ? 'rev rec' : 'rev'}>{e.rev}</span></li>
-          ))}
-        </ol>
+        <div class="ledger" role="img" aria-label="Example ledger entries with synthetic data">
+          <p class="ledger-h">Ledger, today. Sample data.</p>
+          <ol aria-hidden="true">
+            {entries.map((e, i) => (
+              <li class="rv" style={`--d:${i * 140}ms`}><span class="t">{e.t}</span><span class="what"><span class="who">{e.who}</span> {e.what}</span><span class={e.rev === 'recorded' ? 'rev rec' : 'rev'}>{e.rev}</span></li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="s alt">
+  <section class="sect">
     <div class="wrap">
-      <div class="s-head">
-        <span class="eyebrow">Six modules, one record</span>
-        <h2>An asset, a purchase and a request are the same thing seen from different sides.</h2>
-        <p>Modules share identity, history and permissions, so there is nothing to reconcile between them. Ledgine is in early development: some modules are implemented, others are specified or planned, and each page says which.</p>
+      <div class="split">
+        <h2 class="rv">An asset, a purchase and a request are the same thing seen from different sides.</h2>
+        <p class="rv" style="--d:100ms">Modules share identity, history and permissions, so there is nothing to reconcile between them. Ledgine is in early development: some modules are implemented, others are specified or planned, and each page says which.</p>
       </div>
-      <div class="grid g3">
-        {modules.map((m) => (
-          <a class="card" href={`/modules/${m.slug}`}>
-            <span class="tile"><Icon name={iconFor(m.slug)} size={24} /></span>
-            <h3>{m.name}</h3>
-            <p>{m.line}</p>
-            <span class="more">Explore {m.name} <Icon name="arrow" size={16} /></span>
-          </a>
-        ))}
-      </div>
+      <IndexList items={items} class="after-split" />
     </div>
   </section>
 
-  <section class="s">
+  <section class="band f-coral-soft chain">
     <div class="wrap">
-      <div class="s-head">
-        <span class="eyebrow">In the product</span>
-        <h2>From a request to a record, in one connected chain.</h2>
-        <p>Screens below use sample data: generic companies, people and equipment.</p>
+      <div class="chain-head">
+        <h2 class="rv">From a request to a record, in one connected chain.</h2>
+        <p class="rv" style="--d:100ms">Screens use sample data: generic companies, people and equipment.</p>
       </div>
 
       <div class="feature">
-        <div>
-          <h3 class="grad-text" style="font-size:var(--t-lg)">Purchasing that lands on the record</h3>
-          <h2 style="margin-top:10px;font-size:clamp(1.5rem,2.8vw,2.1rem)">Approvals with a name and a reason on every step.</h2>
-          <p class="lede">Requisitions, approvals and orders carry explicit authority and a recorded decision. Receipts create stock and assets with their purchase, warranty and cost already attached.</p>
-          <ul class="checks">
-            <li><Icon name="check-circle" size={20} /><span>Budgets and commitments visible at the point of request</span></li>
-            <li><Icon name="check-circle" size={20} /><span>Partial receipts and a three-way match against invoices</span></li>
+        <div class="feature-text rv">
+          <h3>Approvals with a name and a reason on every step.</h3>
+          <p><strong>Purchasing that lands on the record.</strong> Requisitions, approvals and orders carry explicit authority and a recorded decision. Receipts create stock and assets with their purchase, warranty and cost already attached.</p>
+          <ul class="dashes">
+            <li>Budgets and commitments visible at the point of request</li>
+            <li>Partial receipts and a three-way match against invoices</li>
           </ul>
         </div>
-        <Visual kind="approval" />
+        <Visual kind="approval" class="bleed-r rv" />
       </div>
 
       <div class="feature rev">
-        <div>
-          <h3 class="grad-text" style="font-size:var(--t-lg)">A map of what depends on what</h3>
-          <h2 style="margin-top:10px;font-size:clamp(1.5rem,2.8vw,2.1rem)">Trace a switch to the services, contracts and people behind it.</h2>
-          <p class="lede">Typed relations connect equipment, locations, services, contracts and tickets. Change control reads the dependency graph, so you know who to tell before you move something.</p>
-          <ul class="checks">
-            <li><Icon name="check-circle" size={20} /><span>Racks, cables and a bounded dependency graph</span></li>
-            <li><Icon name="check-circle" size={20} /><span>Every relationship is an entry in the ledger</span></li>
+        <div class="feature-text rv">
+          <h3>Trace a switch to the services, contracts and people behind it.</h3>
+          <p><strong>A map of what depends on what.</strong> Typed relations connect equipment, locations, services, contracts and tickets. Change control reads the dependency graph, so you know who to tell before you move something.</p>
+          <ul class="dashes">
+            <li>Racks, cables and a bounded dependency graph</li>
+            <li>Every relationship is an entry in the ledger</li>
           </ul>
         </div>
-        <Visual kind="graph" />
+        <Visual kind="graph" class="bleed-l rv" />
       </div>
 
       <div class="feature">
-        <div>
-          <h3 class="grad-text" style="font-size:var(--t-lg)">Requests attached to the things they concern</h3>
-          <h2 style="margin-top:10px;font-size:clamp(1.5rem,2.8vw,2.1rem)">Fulfil a request and the stock, the asset and the purchase follow.</h2>
-          <p class="lede">A request can check out an asset, draw stock or raise a purchase, in one traceable chain, with priorities and response targets in view.</p>
-          <ul class="checks">
-            <li><Icon name="check-circle" size={20} /><span>Change records with plan, approval and rollback</span></li>
-            <li><Icon name="check-circle" size={20} /><span>One queue that points at the real equipment</span></li>
+        <div class="feature-text rv">
+          <h3>Fulfil a request and the stock, the asset and the purchase follow.</h3>
+          <p><strong>Requests attached to the things they concern.</strong> A request can check out an asset, draw stock or raise a purchase, in one traceable chain, with priorities and response targets in view.</p>
+          <ul class="dashes">
+            <li>Change records with plan, approval and rollback</li>
+            <li>One queue that points at the real equipment</li>
           </ul>
         </div>
-        <Visual kind="tickets" />
+        <Visual kind="tickets" class="bleed-r rv" />
       </div>
     </div>
   </section>
 
-  <section class="s alt">
-    <div class="wrap">
-      <div class="s-head">
-        <span class="eyebrow">What makes it different</span>
-        <h2>Built to coordinate the systems you keep, not to demand a rip-and-replace.</h2>
-      </div>
-      <div class="grid g3">
-        {diffs.map((d) => (
-          <div class="card">
-            <span class="tile tile-soft"><Icon name={d.icon} size={22} /></span>
+  <section class="sect diff">
+    <div class="wrap diff-grid">
+      <h2 class="diff-title rv">Built to coordinate the systems you keep, not to demand a rip-and-replace.</h2>
+      <div class="diff-list">
+        {diffs.map((d, i) => (
+          <div class="rv" style={`--d:${(i % 3) * 70}ms`}>
             <h3>{d.title}</h3>
             <p>{d.text}</p>
           </div>
@@ -156,21 +144,27 @@ const diffs = [
     </div>
   </section>
 
-  <section class="s">
-    <div class="wrap two" style="align-items:stretch">
-      <div class="card" style="padding:clamp(26px,4vw,44px)">
-        <span class="eyebrow">The name</span>
-        <h2 style="font-size:clamp(1.5rem,2.8vw,2.1rem)">Ledger plus engine, pronounced "legend".</h2>
-        <p style="margin-top:18px">The ledger is the record: every asset, purchase, relationship and change, kept as history you can read and verify. The engine is what acts on it: workflows, approvals and integrations that move work between systems. The name also echoes the Latin <em>legenda</em>, "things to be read": records that stay legible and connected.</p>
-      </div>
-      <div class="card" style="padding:clamp(26px,4vw,44px)">
-        <span class="eyebrow">See it for yourself</span>
-        <h2 style="font-size:clamp(1.5rem,2.8vw,2.1rem)">Run it locally, or wait for the hosted demo.</h2>
-        <p style="margin-top:18px">One command starts a local stack with a fictional estate loaded. A hosted, read-only demo is being prepared. Every capability page marks each feature available, partial or roadmap, and the comparison page says where Snipe-IT, NetBox or ERPNext is the better tool today.</p>
-        <div class="row">
-          <a class="btn" href="/developers#quickstart">Local quickstart <Icon name="arrow" size={16} /></a>
-          <span class="soon">Live demo coming soon</span>
+  <section class="band f-amber name-band">
+    <div class="wrap">
+      <p class="giant rv" aria-hidden="true">legend</p>
+      <div class="name-grid">
+        <h2 class="rv">Ledger plus engine, pronounced “legend”.</h2>
+        <div class="rv" style="--d:100ms">
+          <p>The ledger is the record: every asset, purchase, relationship and change, kept as history you can read and verify. The engine is what acts on it: workflows, approvals and integrations that move work between systems. The name also echoes the Latin <em>legenda</em>, “things to be read”: records that stay legible and connected.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect try">
+    <div class="wrap split">
+      <h2 class="rv">Run it locally, or wait for the hosted demo.</h2>
+      <div class="rv" style="--d:100ms">
+        <p>One command starts a local stack with a fictional estate loaded. A hosted, read-only demo is being prepared. Every capability page marks each feature available, partial or roadmap, and the comparison page says where Snipe-IT, NetBox or ERPNext is the better tool today.</p>
+        <p class="actions">
+          <a class="btn btn-ink" href="/developers#quickstart">Local Quickstart <Icon name="arrow" size={18} /></a>
+          <span class="soon">Live demo coming soon</span>
+        </p>
       </div>
     </div>
   </section>

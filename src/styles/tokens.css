@@ -1,70 +1,79 @@
 /* Design tokens: warm coral and amber on cream and espresso, no blue anywhere.
    Every colour on the site comes from this file, so retuning for the logo means editing it only.
    Each token is written once as light-dark(light, dark); the colour-scheme below picks the side.
-   Text pairs are checked for the AA contrast ratio (4.5 to 1) in both modes. */
+   Display text on a colour field is always espresso on amber or coral, or cream on espresso, and checked at AA. */
 :root {
   color-scheme: light dark;
 
   /* surfaces */
-  --paper: light-dark(#fffaf3, #1a1512);
-  --paper-2: light-dark(#fff3e4, #221b17);
-  --band: light-dark(#fff1e0, #231a15);
-  --card: light-dark(#ffffff, #2a211b);
-  --card-2: light-dark(#fffaf3, #31261f);
-  --rule: light-dark(#f1dfca, #44352b);
-  --rule-strong: light-dark(#e6cba9, #5a463a);
+  --paper: light-dark(#fff8ee, #17110e);
+  --paper-2: light-dark(#fdeed9, #1f1713);
+  --rule: light-dark(#ecd6bb, #3a2c23);
+
+  /* colour fields: full-bleed bands that group content instead of boxes */
+  --f-amber: light-dark(#ffb020, #f2a31a);
+  --f-amber-soft: light-dark(#ffe6b0, #33250d);
+  --f-coral: light-dark(#ff5a1f, #ff6a3d);
+  --f-coral-soft: light-dark(#ffd7c4, #3a1d12);
+  --f-ink: light-dark(#1f1a17, #2b1e17);
+  --on-amber: #1f1a17;
+  --on-amber-2: #4a3416;
+  --on-coral: #1f1a17;
+  --on-ink: #fff4e6;
+  --on-ink-2: #d9c6b4;
 
   /* text */
   --ink: light-dark(#1f1a17, #fff4e6);
-  --ink-2: light-dark(#5a4d44, #cdbcad);
-  --ink-3: light-dark(#7a6a5e, #a8978a);
+  --ink-2: light-dark(#554840, #cdbcad);
+  --ink-3: light-dark(#75665b, #a8978a);
 
   /* brand */
   --accent: light-dark(#ff5a1f, #ff6a3d);
-  --accent-ink: #1f1a17;
-  --focus: light-dark(#b9370a, #ffb020);
   --accent-text: light-dark(#b9370a, #ff9468);
-  --accent-soft: light-dark(#ffe9db, #3b2318);
   --accent-2: #ffb020;
-  --accent-2-soft: light-dark(#fff1cf, #3a2c12);
-  --grad: linear-gradient(120deg, #ff5a1f 0%, #ff8a1f 55%, #ffb020 100%);
-  --grad-text: linear-gradient(100deg, light-dark(#d4400a, #ff7a4d) 0%, light-dark(#c85f00, #ffb020) 100%);
-  --glow-1: light-dark(rgba(255, 106, 40, 0.28), rgba(255, 106, 40, 0.22));
-  --glow-2: light-dark(rgba(255, 176, 32, 0.34), rgba(255, 176, 32, 0.16));
+  --focus: light-dark(#b9370a, #ffb020);
 
-  /* status */
+  /* status, always paired with a word */
   --ok: light-dark(#1d6a43, #6fdc9f);
-  --ok-soft: light-dark(#e3f4ea, #1c3326);
   --warn: light-dark(#8a4b00, #ffc766);
-  --warn-soft: light-dark(#fff0d1, #3a2a10);
-  --bad: light-dark(#a02a14, #ff9a85);
-  --bad-soft: light-dark(#ffe3dc, #3d2019);
+  --plan: light-dark(#75665b, #a8978a);
 
-  /* code */
+  /* product screens */
+  --screen: light-dark(#fffdf9, #241b16);
+  --screen-2: light-dark(#fbf0e0, #2d221b);
+  --screen-line: light-dark(#f0e2cf, #3a2d24);
   --pre-bg: light-dark(#2a211c, #130e0b);
   --pre-ink: #fff4e6;
 
-  /* depth */
-  --shadow-s: 0 1px 2px light-dark(rgba(60, 30, 10, 0.08), rgba(0, 0, 0, 0.4));
-  --shadow-m: 0 10px 30px -12px light-dark(rgba(90, 40, 10, 0.25), rgba(0, 0, 0, 0.6));
-  --shadow-l: 0 30px 80px -24px light-dark(rgba(120, 50, 10, 0.38), rgba(0, 0, 0, 0.75));
+  /* depth, used on product screens only */
+  --shadow-l: 0 40px 90px -30px light-dark(rgba(110, 45, 10, 0.45), rgba(0, 0, 0, 0.8)), 0 8px 24px -12px light-dark(rgba(110, 45, 10, 0.25), rgba(0, 0, 0, 0.6));
 
-  /* type: one family with a clear scale; monospace only for code and data */
-  --sans: "Inter Variable", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* type: Bricolage Grotesque for display, Geist for reading, Geist Mono for data and code */
+  --display: "Bricolage Grotesque Variable", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Geist Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --t-xs: 0.8125rem;
   --t-sm: 0.9375rem;
   --t-md: 1.0625rem;
-  --t-lg: clamp(1.125rem, 1.6vw, 1.3125rem);
-  --t-h3: 1.1875rem;
-  --t-h2: clamp(1.75rem, 3.4vw, 2.75rem);
-  --t-h1: clamp(2.5rem, 5.6vw, 4.5rem);
+  --t-lg: clamp(1.1875rem, 1.7vw, 1.4375rem);
+  --t-h3: clamp(1.25rem, 2vw, 1.625rem);
+  --t-h2: clamp(2.125rem, 5vw, 4.25rem);
+  --t-h1: clamp(3rem, 8vw, 7rem);
+  --t-display: clamp(3.375rem, 9.2vw, 8.25rem);
 
-  /* shape */
-  --r-s: 8px;
-  --r-m: 12px;
-  --r-l: 18px;
-  --r-xl: 26px;
+  /* motion */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* space */
+  --s-section: clamp(88px, 12vw, 176px);
+  --gutter: clamp(20px, 4vw, 56px);
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
+:root {
+  /* product screens keep their own text colours wherever they sit, even on a colour field */
+  --s-ink: light-dark(#1f1a17, #fff4e6);
+  --s-ink-2: light-dark(#554840, #cdbcad);
+  --s-ink-3: light-dark(#75665b, #a8978a);
+  --s-accent: light-dark(#b9370a, #ff9468);
+}

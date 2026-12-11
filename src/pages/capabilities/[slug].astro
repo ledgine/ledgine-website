@@ -1,8 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
+import IndexList from '../../components/IndexList.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import { iconFor } from '../../data/icons.js';
 import { capabilities, counts, statusLabel, asOf } from '../../data/capabilities.js';
 
 export function getStaticPaths() {
@@ -13,28 +12,27 @@ const n = counts(c);
 ---
 
 <Base title={c.name} description={`${c.name} in Ledgine: ${c.line}`}>
-  <div class="page-head">
+  <header class="page-head">
     <div class="wrap">
       <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Capabilities', href: '/capabilities' }, { label: c.name }]} />
-      <span class="tile tile-lg ph-icon"><Icon name={iconFor(c.slug)} size={30} /></span>
-      <h1>{c.name}</h1>
+      <h1 class="h1-mod">{c.name}</h1>
       <p class="lede">{c.summary}</p>
-      <div class="tally" aria-label="Status summary">
-        <span class="pill pill-available">{n.available} available</span>
-        <span class="pill pill-partial">{n.partial} partial</span>
-        <span class="pill pill-roadmap">{n.roadmap} roadmap</span>
-      </div>
+      <p class="tally" aria-label="Status summary">
+        <span class="st available">{n.available} available</span>
+        <span class="st partial">{n.partial} partial</span>
+        <span class="st roadmap">{n.roadmap} roadmap</span>
+      </p>
     </div>
-  </div>
+  </header>
 
-  <section class="s">
+  <section class="sect tight">
     <div class="wrap">
-      <p class="small muted" style="max-width:46em">
+      <p class="small muted note">
         <strong>Available</strong> means served by the programming interface and tested. <strong>Partial</strong> means a foundation exists but the workflow is incomplete. <strong>Roadmap</strong> means not built yet. Status as of {asOf}.
       </p>
       {c.groups.map((g) => (
         <div class="cap-group">
-          <h2>{g.heading}</h2>
+          <h2 class="rv">{g.heading}</h2>
           <div class="tablewrap captable">
             <table>
               <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">What Ledgine does today</th></tr></thead>
@@ -42,7 +40,7 @@ const n = counts(c);
                 {g.rows.map((r) => (
                   <tr>
                     <td>{r[0]}</td>
-                    <td><span class={`pill pill-${r[1]}`}>{statusLabel[r[1]]}</span></td>
+                    <td><span class={`st ${r[1]}`}>{statusLabel[r[1]]}</span></td>
                     <td>{r[2]}</td>
                   </tr>
                 ))}
@@ -54,35 +52,28 @@ const n = counts(c);
     </div>
   </section>
 
-  <section class="s alt">
-    <div class="wrap two" style="align-items:start">
+  <section class="band f-paper2">
+    <div class="wrap split">
       <div>
-        <h2>How it fits</h2>
-        <p style="margin-top:16px">{c.fit}</p>
+        <h2 class="rv">How it fits.</h2>
+        <p class="rv" style="--d:80ms">{c.fit}</p>
         {c.compare && c.compare !== 'a typical service desk' && (
           <p>See how this area compares with {c.compare} on the <a href="/compare">comparison page</a>.</p>
         )}
         {c.moduleSlug && <p><a href={`/modules/${c.moduleSlug}`}>Module overview</a></p>}
       </div>
-      <div class="card">
-        <h3>Want to see it run?</h3>
-        <p style="margin:8px 0 16px">A hosted, read-only demo is being prepared.</p>
-        <span class="soon">Live demo coming soon</span>
+      <div class="rv" style="--d:100ms">
+        <h2>Want to see it run?</h2>
+        <p>A hosted, read-only demo is being prepared.</p>
+        <p><span class="soon">Live demo coming soon</span></p>
       </div>
     </div>
   </section>
 
-  <section class="s">
+  <section class="sect">
     <div class="wrap">
-      <h2 style="margin-bottom:28px">Other capabilities</h2>
-      <div class="grid g3">
-        {capabilities.filter((x) => x.slug !== c.slug).map((x) => (
-          <a class="card card-sm" href={`/capabilities/${x.slug}`}>
-            <span class="tile"><Icon name={iconFor(x.slug)} size={20} /></span>
-            <div><h3>{x.name}</h3><p>{x.line}</p></div>
-          </a>
-        ))}
-      </div>
+      <h2 class="rv" style="margin-bottom:clamp(32px,5vw,64px)">Other capabilities.</h2>
+      <IndexList items={capabilities.filter((x) => x.slug !== c.slug).map((x) => ({ href: `/capabilities/${x.slug}`, name: x.name, line: x.line }))} />
     </div>
   </section>
 </Base>

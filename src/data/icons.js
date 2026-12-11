@@ -1,19 +1,4 @@
-// Maps a module or capability slug to an icon name in components/Icon.astro.
-const byslug = {
-  inventory: 'inventory',
-  procurement: 'procurement',
-  assets: 'assets',
-  'asset-management': 'assets',
-  'configuration-management': 'configuration-management',
-  tickets: 'tickets',
-  'service-desk': 'tickets',
-  'enterprise-resource-planning': 'enterprise-resource-planning',
-  'procurement-and-enterprise-planning': 'procurement',
-  'programming-interface': 'api',
-};
-export const iconFor = (slug) => byslug[slug] ?? 'layers';
-
-// Which product mock suits each module page.
+// Which product mock screen and which colour field suit each module or capability page.
 const visualBy = {
   inventory: 'stock',
   procurement: 'approval',
@@ -23,6 +8,16 @@ const visualBy = {
   'enterprise-resource-planning': 'budget',
 };
 export const visualFor = (slug) => visualBy[slug] ?? 'stock';
+
+const toneBy = {
+  inventory: 'amber',
+  procurement: 'coral-soft',
+  assets: 'amber-soft',
+  'configuration-management': 'coral',
+  tickets: 'amber',
+  'enterprise-resource-planning': 'coral-soft',
+};
+export const toneFor = (slug) => toneBy[slug] ?? 'amber';
 
 // Splits "Implemented: counted stock, ..." into a short label and the rest.
 export function splitStatus(text) {

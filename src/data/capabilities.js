@@ -15,7 +15,7 @@ export const capabilities = [
     moduleSlug: 'assets',
     line: 'Devices, licences and stock from purchase to retirement, with custody history on every item.',
     summary:
-      'Track devices, licence seats, accessories and consumables through checkout, audit, maintenance and retirement. Every movement is an entry in the ledger, so the question "who had this, and when" always has an answer.',
+      'Track devices, licence seats, accessories and consumables through checkout, audit, maintenance and retirement. Every movement is an entry in the ledger, so the question “who had this, and when” always has an answer.',
     compare: 'Snipe-IT',
     groups: [
       {

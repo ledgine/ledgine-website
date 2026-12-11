@@ -35,7 +35,7 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
 ---
 
 <Base title="Compare" description="How Ledgine compares with Snipe-IT, NetBox and ERPNext, area by area, with an honest account of what each does well and what Ledgine does not yet do.">
-  <div class="page-head">
+  <header class="page-head">
     <div class="wrap">
       <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Compare' }]} />
       <h1>Good tools, different centres of gravity.</h1>
@@ -43,14 +43,14 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
         A factual orientation, not a ranking. Descriptions of other tools come from their public documentation; check it for current detail. Ledgine is in early development, so this compares scope and design, not maturity. The Ledgine column is status as of {asOf}.
       </p>
     </div>
-  </div>
+  </header>
 
-  <section class="s">
+  <section class="sect tight">
     <div class="wrap">
-      <h2 style="margin-bottom:24px">At a glance</h2>
+      <h2 style="margin-bottom:clamp(24px,4vw,48px)">At a glance.</h2>
       <div class="tablewrap">
         <table>
-          <thead><tr><th scope="col"></th><th scope="col">Snipe-IT</th><th scope="col">NetBox</th><th scope="col">ERPNext</th><th scope="col">Ledgine</th></tr></thead>
+          <thead><tr><th scope="col">Area</th><th scope="col">Snipe-IT</th><th scope="col">NetBox</th><th scope="col">ERPNext</th><th scope="col">Ledgine</th></tr></thead>
           <tbody>
             {overview.map((r) => (
               <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>
@@ -61,10 +61,10 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
     </div>
   </section>
 
-  <section class="s alt">
+  <section class="band f-paper2">
     <div class="wrap">
       <div class="s-head">
-        <h2>Area by area</h2>
+        <h2>Area by area.</h2>
         <p>Where each tool is strongest, and where Ledgine stands today. The reference tools are mature in their own areas; where Ledgine says roadmap or partial, use the tool that does the job.</p>
       </div>
       <div class="tablewrap">
@@ -75,7 +75,7 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
               <tr>
                 <td>{a[0]}</td><td>{a[1]}</td><td>{a[2]}</td><td>{a[3]}</td>
                 <td>
-                  <span class={`pill pill-${a[4][0]}`}>{label[a[4][0]]}</span>
+                  <span class={`st ${a[4][0]}`}>{label[a[4][0]]}</span>
                   <div class="small" style="margin-top:8px">{a[4][1]} <a href={`/capabilities/${a[5]}`}>Details</a></div>
                 </td>
               </tr>
@@ -87,34 +87,23 @@ const label = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' }
     </div>
   </section>
 
-  <section class="s">
+  <section class="sect">
     <div class="wrap">
-      <div class="s-head">
-        <h2>When to choose which</h2>
-      </div>
-      <div class="grid g3">
-        <div class="card">
-          <h3>Snipe-IT</h3>
-          <p>Choose it if asset tracking, checkout and licences are the whole need and you want a focused, proven tool. Ledgine can import a Snipe-IT export, so a later move does not lose history.</p>
-        </div>
-        <div class="card">
-          <h3>NetBox</h3>
-          <p>Choose it for network documentation: addressing, virtual local area networks, circuits, power and a deep device model. Ledgine's network model is far shallower, and the two can be used side by side.</p>
-        </div>
-        <div class="card">
-          <h3>ERPNext</h3>
-          <p>Choose it if you need full accounting, manufacturing or human resources. Ledgine covers the purchasing and contract record behind information technology and infrastructure, not the whole business.</p>
-        </div>
+      <h2 class="rv" style="margin-bottom:clamp(32px,5vw,64px)">When to choose which.</h2>
+      <div class="rows">
+        <div class="rv"><h3>Snipe-IT</h3><p>Choose it if asset tracking, checkout and licences are the whole need and you want a focused, proven tool. Ledgine can import a Snipe-IT export, so a later move does not lose history.</p></div>
+        <div class="rv"><h3>NetBox</h3><p>Choose it for network documentation: addressing, virtual local area networks, circuits, power and a deep device model. Ledgine’s network model is far shallower, and the two can be used side by side.</p></div>
+        <div class="rv"><h3>ERPNext</h3><p>Choose it if you need full accounting, manufacturing or human resources. Ledgine covers the purchasing and contract record behind information technology and infrastructure, not the whole business.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="s alt">
+  <section class="band f-paper2">
     <div class="wrap prose">
-      <h2>Complementary, usually</h2>
+      <h2>Complementary, usually.</h2>
       <p>Where they overlap, the relationship is usually complementary. Teams that already run one of them can keep it: Ledgine is designed to read from it, reconcile against it and keep source identities, and an importer for Snipe-IT exports exists in the repository for the programming interface.</p>
       <p>Where a team wants one shared record across asset, network, purchasing and service work, Ledgine aims to cover that ground itself over time.</p>
-      <p><a class="btn" href="https://github.com/ledgine">Follow Ledgine on GitHub</a></p>
+      <p><a class="btn btn-ink" href="https://github.com/ledgine">Follow Ledgine on GitHub</a></p>
       <p class="small muted">All product names belong to their respective owners. Ledgine is not affiliated with or endorsed by them.</p>
     </div>
   </section>

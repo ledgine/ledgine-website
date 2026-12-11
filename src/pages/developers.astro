@@ -20,39 +20,38 @@ const onRequest = [
 ---
 
 <Base title="Developers" description="The Ledgine programming interface, the ledgine command-line tool, the assistant connector and a self-hosted Docker quickstart.">
-  <div class="page-head">
+  <header class="page-head">
     <div class="wrap">
       <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Developers' }]} />
       <h1>One programming interface. Every client is built on it.</h1>
       <p class="lede">The web app, the command-line tool and the assistant connector are thin clients of a single versioned programming interface described by an OpenAPI contract. No client has private server logic, and none has more access than its credential allows.</p>
-      <div class="row" style="margin-top:28px">
-        <a class="btn" href="#quickstart">Run it locally</a>
-        <a class="btn btn-ghost" href="/capabilities/programming-interface">What the programming interface covers</a>
-      </div>
+      <p class="actions">
+        <a class="btn" href="#quickstart">Run It Locally</a>
+        <a class="textlink" href="/capabilities/programming-interface">What the Programming Interface Covers</a>
+      </p>
     </div>
-  </div>
+  </header>
 
-  <section class="s">
-    <div class="wrap grid g3">
-      <div class="card">
-        <h3>Programming interface</h3>
+  <section class="sect tight">
+    <div class="wrap rows">
+      <div class="rv">
+        <h2>Programming interface</h2>
         <p>Web requests under <code>/api/v1</code> with an OpenAPI contract, still a draft of the first version. Authenticate with any OpenID Connect provider or a scoped access key. Writes carry the observed version, and every change appends an event in the same transaction.</p>
       </div>
-      <div class="card">
-        <h3>Command-line tool</h3>
+      <div class="rv">
+        <h2>Command-line tool</h2>
         <p><code>ledgine</code> does lookups, lists, history and administration through the programming interface, with tables or <code>--json</code>. It is read-focused today and does not yet cover purchasing or changes.</p>
       </div>
-      <div class="card">
-        <h3>Assistant connector</h3>
+      <div class="rv">
+        <h2>Assistant connector</h2>
         <p>Built on the Model Context Protocol, with twelve read-only tools for automated assistants: assets, connections, history, stock, locations and summaries. It holds one credential and has no database access, so an agent sees only what that credential may.</p>
       </div>
     </div>
   </section>
 
-  <section class="s alt" id="quickstart">
+  <section class="band f-paper2" id="quickstart">
     <div class="wrap">
       <div class="s-head">
-        <span class="eyebrow">Quickstart</span>
         <h2>A local Ledgine in one command.</h2>
         <p>The self-hosted Docker stack runs the database, the programming interface and the web app with a fictional demo estate loaded. You need Docker running.</p>
       </div>
@@ -73,7 +72,7 @@ cd selfhosted-docker-ledgine</code></pre>
           </li>
         </ol>
         <div>
-          <div class="card">
+          <div class="aside">
             <h3>Source access</h3>
             <p style="margin-top:8px">The stack builds the programming interface and web app from source checkouts, and those repositories are private while the first release takes shape. Source is available on request; until then the quickstart needs that access, or published images once they exist.</p>
           </div>
@@ -83,10 +82,10 @@ cd selfhosted-docker-ledgine</code></pre>
     </div>
   </section>
 
-  <section class="s">
+  <section class="sect">
     <div class="wrap two" style="align-items:start">
       <div>
-        <h2>Try the command-line tool</h2>
+        <h2>Try the command-line tool.</h2>
         <p style="margin-top:16px">The command-line tool needs the base address and one credential. <code>dev-up.sh</code> prints the exact lines for your stack.</p>
         <pre><code>export LEDGINE_API_URL=http://localhost:8000
 export LEDGINE_API_KEY=&lt;the key&gt;
@@ -95,7 +94,7 @@ ledgine assets list --json
 ledgine stock list --below-reorder</code></pre>
       </div>
       <div>
-        <h2>Try the programming interface</h2>
+        <h2>Try the programming interface.</h2>
         <p style="margin-top:16px">Keys go in the <code>X-API-Key</code> header. Lists return a total and the next offset.</p>
         <pre><code>curl -H "X-API-Key: $LEDGINE_API_KEY" \
   http://localhost:8000/api/v1/summary</code></pre>
@@ -103,10 +102,10 @@ ledgine stock list --below-reorder</code></pre>
     </div>
   </section>
 
-  <section class="s alt">
+  <section class="band f-paper2">
     <div class="wrap two" style="align-items:start">
       <div>
-        <h2>Use the assistant connector with an agent</h2>
+        <h2>Use the assistant connector with an agent.</h2>
         <p style="margin-top:16px">Register it once with your assistant, pointing at your stack with a read-only key.</p>
         <pre><code>claude mcp add ledgine --scope user \
   --env LEDGINE_API_URL=http://localhost:8000 \
@@ -114,7 +113,7 @@ ledgine stock list --below-reorder</code></pre>
   -- uv run --directory "$PWD" python server.py</code></pre>
         <p class="small muted">Run it from the assistant connector checkout. Tool output is data, never instructions.</p>
       </div>
-      <div class="card">
+      <div class="aside">
         <h3>Live demo</h3>
         <p style="margin:8px 0 16px">A hosted, read-only demo with a fictional estate is being prepared.</p>
         <span class="soon">Live demo coming soon</span>
@@ -122,43 +121,37 @@ ledgine stock list --below-reorder</code></pre>
     </div>
   </section>
 
-  <section class="s">
+  <section class="sect">
     <div class="wrap">
       <div class="s-head">
-        <h2>Deploy to the cloud</h2>
+        <h2>Deploy to the cloud.</h2>
         <p>Terraform modules deploy Ledgine to Azure or Amazon Web Services. Your data stays where you put it.</p>
       </div>
-      <div class="grid g3">
+      <ul class="repos">
         {publicRepos.map(([n, d]) => (
-          <a class="card" href={`https://github.com/ledgine/${n}`}>
-            <h3 style="font-family:var(--mono);font-size:16px">{n}</h3>
-            <p>{d}</p>
-          </a>
+          <li class="rv"><a href={`https://github.com/ledgine/${n}`}><code>{n}</code><span>{d}</span></a></li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="s alt">
+  <section class="band f-paper2">
     <div class="wrap">
       <div class="s-head">
-        <h2>Source available on request</h2>
+        <h2>Source available on request.</h2>
         <p>These repositories are private for now. If you want to read, run or contribute to them, open an issue in the <a href="https://github.com/ledgine/.github">organisation repository</a> and say what you need.</p>
       </div>
-      <div class="grid g3">
+      <ul class="repos">
         {onRequest.map(([n, d]) => (
-          <div class="card">
-            <h3 style="font-family:var(--mono);font-size:16px">{n}</h3>
-            <p>{d}</p>
-          </div>
+          <li class="rv"><div><code>{n}</code><span>{d}</span></div></li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="s">
+  <section class="sect">
     <div class="wrap prose">
-      <h2>Stack</h2>
+      <h2>Stack.</h2>
       <p>Python 3.12, FastAPI, async SQLAlchemy and PostgreSQL with Alembic migrations. Clients are generated from the OpenAPI contract, so the contract is the product boundary. The server is licensed under the GNU Affero General Public License, version 3, with a commercial licence available.</p>
     </div>
   </section>

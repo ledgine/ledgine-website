@@ -1,13 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import { iconFor } from '../../data/icons.js';
+import IndexList from '../../components/IndexList.astro';
 import { capabilities, counts, asOf } from '../../data/capabilities.js';
+
+const items = capabilities.map((c) => {
+  const n = counts(c);
+  return { href: `/capabilities/${c.slug}`, name: c.name, line: c.line, meta: `${n.available} available, ${n.partial} partial, ${n.roadmap} roadmap` };
+});
 ---
 
 <Base title="Capabilities" description="What Ledgine does today across asset management, configuration management, procurement, service desk and the programming interface, with what is still on the roadmap marked plainly.">
-  <div class="page-head">
+  <header class="page-head">
     <div class="wrap">
       <Crumbs trail={[{ label: 'Ledgine', href: '/' }, { label: 'Capabilities' }]} />
       <h1>What it does today, and what it does not yet.</h1>
@@ -15,37 +19,23 @@ import { capabilities, counts, asOf } from '../../data/capabilities.js';
         Ledgine is in early development. Each page lists capabilities against the public feature sets of established tools, and marks every one as available, partial or roadmap. Status as of {asOf}.
       </p>
     </div>
-  </div>
+  </header>
 
-  <section class="s">
-    <div class="wrap grid g2">
-      {capabilities.map((c) => {
-        const n = counts(c);
-        return (
-          <a class="card" href={`/capabilities/${c.slug}`}>
-            <span class="tile"><Icon name={iconFor(c.slug)} size={24} /></span>
-            <h3>{c.name}</h3>
-            <p>{c.line}</p>
-            <div class="tally">
-              <span class="pill pill-available">{n.available} available</span>
-              <span class="pill pill-partial">{n.partial} partial</span>
-              <span class="pill pill-roadmap">{n.roadmap} roadmap</span>
-            </div>
-          </a>
-        );
-      })}
-    </div>
+  <section class="sect tight">
+    <div class="wrap"><IndexList items={items} /></div>
   </section>
 
-  <section class="s alt">
-    <div class="wrap prose">
-      <h2>How to read the status</h2>
-      <ul class="ticks">
-        <li><strong>Available</strong>: served by the programming interface and covered by tests.</li>
-        <li><strong>Partial</strong>: a foundation exists, but a workflow or part of the model is missing.</li>
-        <li><strong>Roadmap</strong>: not built. It may be specified, but you cannot use it yet.</li>
-      </ul>
-      <p>Not sure whether Ledgine fits? <a href="/compare">Compare it with Snipe-IT, NetBox and ERPNext</a>, or <a href="/developers">read how to run it</a>.</p>
+  <section class="band f-paper2">
+    <div class="wrap split">
+      <h2 class="rv">How to read the status.</h2>
+      <div class="rv" style="--d:100ms">
+        <dl class="legend">
+          <div><dt><span class="st available">Available</span></dt><dd>Served by the programming interface and covered by tests.</dd></div>
+          <div><dt><span class="st partial">Partial</span></dt><dd>A foundation exists, but a workflow or part of the model is missing.</dd></div>
+          <div><dt><span class="st roadmap">Roadmap</span></dt><dd>Not built. It may be specified, but you cannot use it yet.</dd></div>
+        </dl>
+        <p>Not sure whether Ledgine fits? <a href="/compare">Compare it with Snipe-IT, NetBox and ERPNext</a>, or <a href="/developers">read how to run it</a>.</p>
+      </div>
     </div>
   </section>
 </Base>
