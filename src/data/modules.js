@@ -29,7 +29,7 @@ export const modules = [
       'Budgets and commitments visible at the point of request',
     ],
     connects: 'Receipts create inventory and assets with their purchase, warranty and cost already attached.',
-    status: 'Built: suppliers, requisitions, orders, receipts, invoices and a three-way match report. Budget control, requests for quotation and supplier scorecards are on the roadmap.',
+    status: 'Built: suppliers, requisitions, orders, receipts, invoices and a three-way match report, with requests for quotation, supplier scorecards, returns and landed cost through the programming interface. Budget control and warehouse valuation are on the roadmap.',
   },
   {
     slug: 'assets',
@@ -63,7 +63,7 @@ export const modules = [
       'Sensitive topology protected across maps, search, exports and the programming interface',
     ],
     connects: 'Change control reads the dependency graph; tickets point at the configuration items they concern.',
-    status: 'Implemented: locations, racks, cables, relationships and event history, plus virtual routing and forwarding domains and address prefixes. Network addresses, virtual local area networks, power and circuits are on the roadmap.',
+    status: 'Implemented: locations, racks, cables, relationships and event history, plus virtual routing and forwarding domains, address prefixes and network addresses. Virtual local area networks, power and circuits are on the roadmap.',
   },
   {
     slug: 'tickets',
@@ -79,7 +79,7 @@ export const modules = [
       'Two-way integration with an existing service desk during migration',
     ],
     connects: 'Fulfilling a request can check out an asset, draw stock, or raise a purchase, in one traceable chain.',
-    status: 'Foundation built: change records, and service requests with priorities and response targets, through the programming interface. Catalogue, breach handling and incident lineage are on the roadmap.',
+    status: 'Foundation built: change records, and service requests with priorities and response targets, and problem records with incident lineage, through the programming interface. Catalogue and escalation are on the roadmap.',
   },
   {
     slug: 'enterprise-resource-planning',
@@ -95,6 +95,6 @@ export const modules = [
       'Export and integration with the finance system you already trust',
     ],
     connects: 'The same purchase that created the stock and the asset carries the commercial record.',
-    status: 'Contracts and financial records are specified and partly built. Wider enterprise resource planning is planned.',
+    status: 'Contracts, renewals and budget reporting by cost centre are built. Wider enterprise resource planning is planned.',
   },
 ];
