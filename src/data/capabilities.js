@@ -2,7 +2,7 @@
 // public capability matrices: 'available' = served and tested, 'partial' = a foundation
 // exists but the workflow is incomplete, 'roadmap' = not built yet. Never list a planned
 // feature as available.
-export const asOf = '10 December 2026';
+export const asOf = '16 December 2026';
 
 export const statusLabel = { available: 'Available', partial: 'Partial', roadmap: 'Roadmap' };
 
@@ -59,7 +59,7 @@ export const capabilities = [
         heading: 'Import, reporting and notifications',
         rows: [
           ['Import from an existing asset system', 'available', 'A migration importer for Snipe-IT exports with a dry-run plan. Generic spreadsheet-file import with column mapping and update-existing is on the roadmap.'],
-          ['Reporting', 'partial', 'Dashboard summary, counts and item filters. Depreciation, audit-due, expiring-licence and unaccepted reports, and export of an item list to a spreadsheet file, are on the roadmap.'],
+          ['Reporting', 'partial', 'Dashboard summary, counts, item filters and a list of items due for audit. Depreciation, expiring-licence and unaccepted reports, and export of an item list to a spreadsheet file, are on the roadmap.'],
           ['Webhooks and notifications', 'available', 'Durable event subscriptions with signed webhooks, plus Teams and email routes.'],
         ],
       },
@@ -72,9 +72,9 @@ export const capabilities = [
     short: 'Configuration management',
     glyph: 'C',
     moduleSlug: 'configuration-management',
-    line: 'Locations, racks, cables and dependencies, with network address space just beginning.',
+    line: 'Locations, racks, cables and dependencies, with network address space on the same records.',
     summary:
-      'Model where things are, what they connect to and what depends on them. The physical and relationship model is real and useful today; network address management has begun, and several NetBox-level areas are still on the roadmap.',
+      'Model where things are, what they connect to and what depends on them. The physical and relationship model is real and useful today; network address management covers routing domains, prefixes and addresses, and several NetBox-level areas are still on the roadmap.',
     compare: 'NetBox',
     groups: [
       {
@@ -100,7 +100,8 @@ export const capabilities = [
         rows: [
           ['Virtual routing and forwarding', 'available', 'Routing domains with a unique name and an optional route distinguisher. Recording one configures nothing.'],
           ['Address prefixes', 'available', 'Address blocks per routing domain or global space with status and pool flag. Parent, child count and child coverage are derived from containment on read, so they cannot disagree with the prefixes.'],
-          ['Network addresses and ranges', 'roadmap', 'Addresses, ranges, status, role and assignment to interfaces.'],
+          ['Network addresses', 'available', 'Host addresses per routing domain or global space, with status, role, a recorded name and assignment to a device interface. A device has at most one primary address per address family.'],
+          ['Address ranges and free space', 'roadmap', 'Ranges, and finding the next free prefix or address.'],
           ['Virtual local area networks and groups', 'roadmap', 'Site scoping and prefix association.'],
         ],
       },
@@ -138,12 +139,12 @@ export const capabilities = [
           ['Receipts', 'available', 'Receipts against an order, partial shipments and unreceive.'],
           ['Invoice capture', 'available', 'Invoices against an order and its receipts.'],
           ['Three-way match', 'available', 'A read-only report comparing what an invoice bills with what the order lines ordered and what was received, with a bounded fixed and percentage tolerance and a reason for each exception.'],
-          ['Budgets', 'partial', 'A fiscal-year allocation ledger and an order budget check. Control on overrun is on the roadmap.'],
+          ['Budgets', 'partial', 'A fiscal-year allocation ledger, an order budget check, and a report of budget, commitments, invoices and what remains by cost centre. Control on overrun is on the roadmap.'],
           ['Cost centres', 'partial', 'Free text on requisitions and orders, and dimension sets that are not yet enforced.'],
           ['Approvals', 'partial', 'Payment-request, store and change approvals on shared task mechanics. Amount-based rules on requisitions are on the roadmap.'],
-          ['Request for quotation', 'roadmap', 'A request for quotation sent to several suppliers, with comparison.'],
-          ['Supplier scorecard', 'roadmap', 'Delivery, price and invoice accuracy by supplier.'],
-          ['Returns, debit notes and landed cost', 'partial', 'A credit invoice type exists. Return to supplier and freight allocation are on the roadmap.'],
+          ['Request for quotation', 'partial', 'Requests with lines, invited suppliers, recorded quotes, a comparison that marks the lowest quote on every line, and an award. Served by the programming interface; the web app has no screen for it yet.'],
+          ['Supplier scorecard', 'available', 'On-time delivery, quantity accuracy, price variance and invoice match rate by supplier, read from the orders, receipts and invoices already recorded.'],
+          ['Supplier returns and landed cost', 'partial', 'Returns against received order lines with the credit expected, and freight, duty and other costs spread across those lines. Served by the programming interface; the web app has no screen for either yet.'],
         ],
       },
       {
@@ -160,7 +161,7 @@ export const capabilities = [
         rows: [
           ['Contract register', 'available', 'Contracts with dated terms, files and asset links.'],
           ['Renewals and notices', 'available', 'A renewal keeps the preceding term. Notice days are recorded, and renewal reminders can be previewed and sent.'],
-          ['Renewal pipeline and spend', 'partial', 'A reporting snapshot and reminder preview. Upcoming renewals by window and spend against contract value are on the roadmap.'],
+          ['Renewal pipeline and spend', 'available', 'Active terms coming up for renewal with their notice dates, and invoiced spend against contract value.'],
         ],
       },
     ],
@@ -174,7 +175,7 @@ export const capabilities = [
     moduleSlug: 'tickets',
     line: 'Change records are built; service requests have a foundation.',
     summary:
-      'Change control, the heart of information technology service management (ITSM), is implemented with plans, approvals, steps and rollback. A native service-request foundation has just landed: priorities with response and resolution targets, and requests that name the items they affect. A catalogue and full incident handling are still ahead.',
+      'Change control, the heart of information technology service management (ITSM), is implemented with plans, approvals, steps and rollback. A native service-request foundation is in place: priorities with response and resolution targets, requests that name the items they affect, and problem records that link incidents to the changes that fix them. A catalogue and escalation are still ahead.',
     compare: 'a typical service desk',
     groups: [
       {
@@ -191,9 +192,9 @@ export const capabilities = [
           ['Priorities with response and resolution targets', 'partial', 'Four priorities per domain. Due times are copied onto a request when it is made, so editing a policy never moves a request already running.'],
           ['Links to assets and configuration items', 'partial', 'A request can name up to fifty affected items. It never changes them.'],
           ['Tickets from an outside system', 'available', 'Documents rendered from an outside ticket system can be read alongside the records they concern.'],
-          ['Breach state and escalation', 'roadmap', 'Marking requests that miss their targets, and acting on it.'],
+          ['Breach state and escalation', 'partial', 'Each request reports whether its response and resolution targets were met or missed, and overdue requests can be listed. Escalation is on the roadmap.'],
           ['Service catalogue', 'roadmap', 'A catalogue of requestable services with fulfilment steps. The existing store catalogue is for goods.'],
-          ['Incident, problem and change lineage', 'roadmap', 'Following a symptom to its remedy.'],
+          ['Incident, problem and change lineage', 'partial', 'Problem records with a root cause and workaround, the incidents that raised them and the changes that fix them, readable from the problem or from an asset. Served by the programming interface; the web app has no screen for it yet.'],
         ],
       },
     ],
@@ -226,15 +227,15 @@ export const capabilities = [
       {
         heading: 'Command-line tool',
         rows: [
-          ['The ledgine command-line tool', 'partial', 'Lookups, lists, history and administration: assets, stock, people, classes, statuses, locations, models, domains, sites, branding, summaries and counts. Table output by default and structured output with --json. Most commands read; only a few write.'],
+          ['The ledgine command-line tool', 'partial', 'Lookups, lists, history and administration: assets, audits, stock, network prefixes and addresses, people, classes, statuses, locations, models, domains, sites, branding, summaries and counts. Table output by default and structured output with --json. Most commands read; only a few write.'],
           ['Sign-in', 'available', 'An access key, an OpenID Connect access token, or an Entra device-code login. Credentials come from the environment or a helper command, never from the config file.'],
-          ['Procurement, change and service commands', 'roadmap', 'The command-line tool does not yet cover purchasing, contracts, changes or service requests.'],
+          ['Procurement, contract, change and service commands', 'partial', 'Reads for quotation requests, supplier returns, landed cost, scorecards, invoice matching, cost centres, contract renewals and problems, and approving or rejecting changes and payment requests. Raising purchases and service requests is not covered.'],
         ],
       },
       {
         heading: 'Assistant connector for agents',
         rows: [
-          ['Read-only tools', 'available', 'The connector uses the Model Context Protocol and offers twelve tools: find and list assets, an asset\'s connections and history, stock, domains, classes, statuses, locations, summaries, branding and sites. Annotated read-only, and bounded in page size and graph depth.'],
+          ['Read-only tools', 'available', 'The connector uses the Model Context Protocol and offers thirty-three tools across assets and their history, audits, stock, network prefixes and addresses, quotation requests, supplier returns, invoice matching, cost centres, contract renewals, problems and reference lists. Annotated read-only, and bounded in page size and graph depth.'],
           ['Same permissions as people', 'available', 'The connector holds one configured credential and has no database access of its own, so an agent sees only what that credential may see.'],
           ['Proposing and making changes', 'roadmap', 'No tool performs checkout, updates or other mutations today.'],
         ],
